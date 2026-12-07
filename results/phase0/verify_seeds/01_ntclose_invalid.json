@@ -1,0 +1,1 @@
+{"uid": "v01", "syscalls": [{"name": "ntdll!NtClose", "sysnum": 15, "argnum": 1, "arg1": {"kind": "qword", "val": 3735928559}, "idx": 1}]}

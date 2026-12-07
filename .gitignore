@@ -1,0 +1,31 @@
+# large run directories and VM snapshots
+runs/
+kAFL/
+# Microsoft binaries/symbols used only for local analysis (not redistributable)
+results/cov_analysis/*.exe
+results/cov_analysis/*.pdb
+results/cov_analysis/*.npy
+# course/lab material that is not ours to publish
+*.pdf
+!report/*.pdf
+# local tooling
+report/.venv/
+report/qa/
+__pycache__/
+*.pyc
+results/cov_analysis/ghidra_proj/
+results/cov_analysis/*.trace*
+
+# not part of this project
+.claude/
+0223_llm_type.json
+0223_llm_type_fix.json
+Types_26_Jan.json
+results/cov_analysis/decomp.json
+results/cov_replay/*.npz
+results/cov_replay/logs/
+# deck build files (only the final PDF/PPTX are published)
+report/*
+!report/RL_project_NTSTATUS.pdf
+!report/RL_project_NTSTATUS.pptx
+scripts/replay_deck_data.py

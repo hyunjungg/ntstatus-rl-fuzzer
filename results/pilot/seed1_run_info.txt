@@ -1,0 +1,8 @@
+date: 2026-11-22T21:00:49+09:00
+host: 6.8.0-nyx+ taint=0
+fuzzer: 9d86ef2 0 dirty
+examples: 076c5e7
+type_json: /home/hyunjung/work/Winkernel_RL/kAFL/kafl/examples/windows_x86_64/type/22h2.22621.382_Types_26_Apr.json 216aa663b266
+cpu: 0 seed: 1 hours: 3
+cmd: kafl fuzz -w /home/hyunjung/work/Winkernel_RL/runs/pilot/seed1/work --purge --type-info-path /home/hyunjung/work/Winkernel_RL/kAFL/kafl/examples/windows_x86_64/type/22h2.22621.382_Types_26_Apr.json --t-soft 1.0 --t-hard 2.0 --bitmap-size 262144 -p 1 --cpu-offset 0 --abort-time 3 --rand-seed 1 --status-log --mutation-strategy default
+exit: 0 at 2026-11-23T00:00:52+09:00

@@ -1,0 +1,63 @@
+--- a/kafl_fuzzer/coverage/__init__.py
++++ b/kafl_fuzzer/coverage/__init__.py
+@@ -275,8 +275,11 @@
+ 
+     try:
+         for pid in range(nproc):
+-            sublist = work_queue[offset:offset+chunksize]
+-            offset += chunksize
++            if os.environ.get("KAFL_COV_ROUNDROBIN"):
++                sublist = work_queue[pid::nproc]   # balanced: workers do not idle when one chunk is slow
++            else:
++                sublist = work_queue[offset:offset+chunksize]
++                offset += chunksize
+             if len(sublist) > 0:
+                 worker = mp.Process(target=generate_traces_worker, args=(config, pid, sublist))
+                 worker.start()
+@@ -356,6 +359,12 @@
+     tmpfile = f.name
+     f.close()
+ 
++    # optional warm-up: execute the first payload N times (traces discarded) so that one-off post-boot
++    # kernel activity of the freshly booted VM is not attributed to the first input of this worker
++    for _ in range(int(os.environ.get("KAFL_COV_WARMUP", "0"))):
++        if work_queue:
++            simple_trace_run(q, read_binary_file(work_queue[0][0]), q.send_payload)
++
+     try:
+         for input_path, dump_file, trace_file in work_queue:
+             logger.debug("\nProcessing %s.." % os.path.basename(input_path))
+@@ -369,6 +378,14 @@
+                             with lz4.LZ4FrameFile(dump_file, 'wb', compression_level=lz4.COMPRESSIONLEVEL_MINHC) as f_out:
+                                 shutil.copyfileobj(f_in, f_out)
+ 
++                if os.environ.get("KAFL_COV_NO_DECODE"):
++                    # decode later, in parallel and off the VM's critical path; remember whose page_cache applies
++                    if os.path.exists(dump_file) and not os.path.exists(dump_file + ".wd"):
++                        with open(dump_file + ".wd", "w") as f_wd:
++                            f_wd.write(workdir)
++                    pbar.update()
++                    continue
++
+                 if not os.path.exists(trace_file):
+                     with tempfile.NamedTemporaryFile(delete=False) as pt_tmp:
+                         with lz4.LZ4FrameFile(dump_file, 'rb') as pt_dump_lz4:
+@@ -421,6 +438,8 @@
+ 
+ def simple_trace_run(q, payload, send_func):
+     global null_hash
++    # same as the fuzzing worker (worker.execute): oversized payloads are truncated to the SHM limit
++    payload = payload[:q.payload_limit]
+     q.set_payload(payload)
+     q.set_trace_mode(True)
+     exec_res = send_func()
+@@ -511,6 +530,9 @@
+     if not trace_dir:
+         return -1
+ 
++    if os.environ.get("KAFL_COV_NO_REPORT"):
++        return 0
++
+     logger.info("Parsing traces...")
+     trace_parser = TraceParser(trace_dir)
+     trace_parser.parse_trace_list(nproc, input_list)

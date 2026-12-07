@@ -1,0 +1,433 @@
+[
+ {
+  "run": "eval/main/a2c/seed1",
+  "restarts": 0,
+  "final": 29443,
+  "stalls": [],
+  "post_restart_gain": 0
+ },
+ {
+  "run": "eval/main/a2c/seed2",
+  "restarts": 0,
+  "final": 30651,
+  "stalls": [],
+  "post_restart_gain": 0
+ },
+ {
+  "run": "eval/main/a2c/seed3",
+  "restarts": 2,
+  "final": 40024,
+  "stalls": [
+   [
+    1.21,
+    5721,
+    246
+   ]
+  ],
+  "post_restart_gain": 5475
+ },
+ {
+  "run": "eval/main/bandit/seed1",
+  "restarts": 0,
+  "final": 25946,
+  "stalls": [],
+  "post_restart_gain": 0
+ },
+ {
+  "run": "eval/main/bandit/seed2",
+  "restarts": 0,
+  "final": 26074,
+  "stalls": [],
+  "post_restart_gain": 0
+ },
+ {
+  "run": "eval/main/bandit/seed3",
+  "restarts": 0,
+  "final": 25535,
+  "stalls": [],
+  "post_restart_gain": 0
+ },
+ {
+  "run": "eval/main/default/seed1",
+  "restarts": 1,
+  "final": 36804,
+  "stalls": [
+   [
+    2.63,
+    8206,
+    105
+   ]
+  ],
+  "post_restart_gain": 8101
+ },
+ {
+  "run": "eval/main/default/seed2",
+  "restarts": 0,
+  "final": 27594,
+  "stalls": [],
+  "post_restart_gain": 0
+ },
+ {
+  "run": "eval/main/default/seed3",
+  "restarts": 0,
+  "final": 29823,
+  "stalls": [],
+  "post_restart_gain": 0
+ },
+ {
+  "run": "eval/main/dqn/seed1",
+  "restarts": 0,
+  "final": 26782,
+  "stalls": [],
+  "post_restart_gain": 0
+ },
+ {
+  "run": "eval/main/dqn/seed2",
+  "restarts": 0,
+  "final": 30287,
+  "stalls": [],
+  "post_restart_gain": 0
+ },
+ {
+  "run": "eval/main/dqn/seed3",
+  "restarts": 0,
+  "final": 26544,
+  "stalls": [],
+  "post_restart_gain": 0
+ },
+ {
+  "run": "eval/main/ppo/seed1",
+  "restarts": 3,
+  "final": 41792,
+  "stalls": [
+   [
+    1.61,
+    7117,
+    279
+   ],
+   [
+    2.12,
+    774,
+    170
+   ]
+  ],
+  "post_restart_gain": 7442
+ },
+ {
+  "run": "eval/main/ppo/seed2",
+  "restarts": 0,
+  "final": 27685,
+  "stalls": [],
+  "post_restart_gain": 0
+ },
+ {
+  "run": "eval/main/ppo/seed3",
+  "restarts": 1,
+  "final": 39258,
+  "stalls": [
+   [
+    2.05,
+    5550,
+    207
+   ]
+  ],
+  "post_restart_gain": 5343
+ },
+ {
+  "run": "eval/main/ppo_bc/seed1",
+  "restarts": 0,
+  "final": 27969,
+  "stalls": [],
+  "post_restart_gain": 0
+ },
+ {
+  "run": "eval/main/ppo_bc/seed2",
+  "restarts": 0,
+  "final": 30346,
+  "stalls": [],
+  "post_restart_gain": 0
+ },
+ {
+  "run": "eval/main/ppo_bc/seed3",
+  "restarts": 0,
+  "final": 27668,
+  "stalls": [],
+  "post_restart_gain": 0
+ },
+ {
+  "run": "eval/main/ppo_nostatus/seed1",
+  "restarts": 5,
+  "final": 34622,
+  "stalls": [
+   [
+    0.19,
+    7993,
+    1176
+   ],
+   [
+    0.63,
+    913,
+    406
+   ]
+  ],
+  "post_restart_gain": 7324
+ },
+ {
+  "run": "eval/main/ppo_nostatus/seed2",
+  "restarts": 0,
+  "final": 31942,
+  "stalls": [],
+  "post_restart_gain": 0
+ },
+ {
+  "run": "eval/main/ppo_nostatus/seed3",
+  "restarts": 0,
+  "final": 30751,
+  "stalls": [],
+  "post_restart_gain": 0
+ },
+ {
+  "run": "eval/main/ppo_res/seed1",
+  "restarts": 0,
+  "final": 30072,
+  "stalls": [],
+  "post_restart_gain": 0
+ },
+ {
+  "run": "eval/main/ppo_res/seed2",
+  "restarts": 0,
+  "final": 29796,
+  "stalls": [],
+  "post_restart_gain": 0
+ },
+ {
+  "run": "eval/main/ppo_res/seed3",
+  "restarts": 0,
+  "final": 30880,
+  "stalls": [],
+  "post_restart_gain": 0
+ },
+ {
+  "run": "eval/main/ppo_res_st/seed1",
+  "restarts": 0,
+  "final": 27700,
+  "stalls": [],
+  "post_restart_gain": 0
+ },
+ {
+  "run": "eval/main/ppo_res_st/seed2",
+  "restarts": 0,
+  "final": 32289,
+  "stalls": [],
+  "post_restart_gain": 0
+ },
+ {
+  "run": "eval/main/ppo_res_st/seed3",
+  "restarts": 0,
+  "final": 31511,
+  "stalls": [],
+  "post_restart_gain": 0
+ },
+ {
+  "run": "eval/main/random/seed1",
+  "restarts": 0,
+  "final": 30090,
+  "stalls": [],
+  "post_restart_gain": 0
+ },
+ {
+  "run": "eval/main/random/seed2",
+  "restarts": 0,
+  "final": 30421,
+  "stalls": [],
+  "post_restart_gain": 0
+ },
+ {
+  "run": "eval/main/random/seed3",
+  "restarts": 1,
+  "final": 41020,
+  "stalls": [
+   [
+    0.65,
+    6718,
+    405
+   ]
+  ],
+  "post_restart_gain": 6313
+ },
+ {
+  "run": "eval/main/rule/seed1",
+  "restarts": 1,
+  "final": 39547,
+  "stalls": [
+   [
+    0.65,
+    7171,
+    406
+   ]
+  ],
+  "post_restart_gain": 6765
+ },
+ {
+  "run": "eval/main/rule/seed2",
+  "restarts": 3,
+  "final": 43210,
+  "stalls": [
+   [
+    0.18,
+    13358,
+    1193
+   ],
+   [
+    2.08,
+    89,
+    188
+   ]
+  ],
+  "post_restart_gain": 12165
+ },
+ {
+  "run": "eval/main/rule/seed3",
+  "restarts": 0,
+  "final": 32657,
+  "stalls": [],
+  "post_restart_gain": 0
+ },
+ {
+  "run": "eval/main/sac/seed1",
+  "restarts": 9,
+  "final": 39837,
+  "stalls": [
+   [
+    0.32,
+    11359,
+    881
+   ],
+   [
+    0.6,
+    196,
+    430
+   ],
+   [
+    1.46,
+    1844,
+    182
+   ],
+   [
+    1.88,
+    21,
+    169
+   ],
+   [
+    2.11,
+    29,
+    187
+   ]
+  ],
+  "post_restart_gain": 12140
+ },
+ {
+  "run": "eval/main/sac/seed2",
+  "restarts": 2,
+  "final": 37325,
+  "stalls": [
+   [
+    0.75,
+    10187,
+    337
+   ],
+   [
+    1.88,
+    65,
+    169
+   ]
+  ],
+  "post_restart_gain": 9850
+ },
+ {
+  "run": "eval/main/sac/seed3",
+  "restarts": 0,
+  "final": 28359,
+  "stalls": [],
+  "post_restart_gain": 0
+ },
+ {
+  "run": "eval_long/ppo_res/seed1",
+  "restarts": 0,
+  "final": 32459,
+  "stalls": [],
+  "post_restart_gain": 0
+ },
+ {
+  "run": "eval_long/ppo_res/seed2",
+  "restarts": 0,
+  "final": 34549,
+  "stalls": [],
+  "post_restart_gain": 0
+ },
+ {
+  "run": "eval_long/ppo_res/seed3",
+  "restarts": 0,
+  "final": 35555,
+  "stalls": [],
+  "post_restart_gain": 0
+ },
+ {
+  "run": "eval_long/random/seed1",
+  "restarts": 0,
+  "final": 32668,
+  "stalls": [],
+  "post_restart_gain": 0
+ },
+ {
+  "run": "eval_long/random/seed2",
+  "restarts": 0,
+  "final": 33204,
+  "stalls": [],
+  "post_restart_gain": 0
+ },
+ {
+  "run": "eval_long/random/seed3",
+  "restarts": 0,
+  "final": 32968,
+  "stalls": [],
+  "post_restart_gain": 0
+ },
+ {
+  "run": "eval_long/rule/seed1",
+  "restarts": 0,
+  "final": 34175,
+  "stalls": [],
+  "post_restart_gain": 0
+ },
+ {
+  "run": "eval_long/rule/seed2",
+  "restarts": 3,
+  "final": 44702,
+  "stalls": [
+   [
+    0.74,
+    6992,
+    334
+   ],
+   [
+    1.03,
+    2752,
+    162
+   ],
+   [
+    3.97,
+    35,
+    90
+   ]
+  ],
+  "post_restart_gain": 9248
+ },
+ {
+  "run": "eval_long/rule/seed3",
+  "restarts": 0,
+  "final": 32512,
+  "stalls": [],
+  "post_restart_gain": 0
+ }
+]

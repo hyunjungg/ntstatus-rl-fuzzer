@@ -1,0 +1,408 @@
+diff --git a/templates/win11_22621.382/playbook.yml b/templates/win11_22621.382/playbook.yml
+index d1f1daf..398f9c7 100644
+--- a/templates/win11_22621.382/playbook.yml
++++ b/templates/win11_22621.382/playbook.yml
+@@ -83,6 +83,8 @@
+         cmd: vs_community.exe --quiet --wait --norestart --add Microsoft.VisualStudio.Workload.NativeDesktop --add Microsoft.VisualStudio.Component.VC.Tools.x86.x64
+       args:
+         chdir: "{{ ansible_facts['env']['TEMP'] }}"
++      # driver-harness toolchain only; the userspace NtExecutor harness is cross-compiled on the host
++      ignore_errors: yes
+ 
+     - name: Download latest SDK
+       win_get_url:
+@@ -94,6 +96,8 @@
+         cmd: sdk_setup.exe /q /norestart
+       args:
+         chdir: "{{ ansible_facts['env']['TEMP'] }}"
++      # driver-harness toolchain only; the userspace NtExecutor harness is cross-compiled on the host
++      ignore_errors: yes
+ 
+     - name: Download latest WDK
+       win_get_url:
+@@ -105,6 +109,8 @@
+         cmd: wdk_setup.exe /q /norestart
+       args:
+         chdir: "{{ ansible_facts['env']['TEMP'] }}"
++      # driver-harness toolchain only; the userspace NtExecutor harness is cross-compiled on the host
++      ignore_errors: yes
+ 
+     - name: Install WDK VSIX extension
+       win_command:
+@@ -116,5 +122,32 @@
+     - name: Enable Testsigning
+       win_command: Bcdedit.exe -set TESTSIGNING ON
+ 
++    - name: Disable HVCI (Memory Integrity)
++      ansible.windows.win_regedit:
++        path: HKLM:\SYSTEM\CurrentControlSet\Control\DeviceGuard\Scenarios\HypervisorEnforcedCodeIntegrity
++        name: Enabled
++        data: 0
++        type: dword
++
++    - name: Disable Virtualization-Based Security
++      ansible.windows.win_regedit:
++        path: HKLM:\SYSTEM\CurrentControlSet\Control\DeviceGuard
++        name: "{{ item }}"
++        data: 0
++        type: dword
++      loop:
++        - EnableVirtualizationBasedSecurity
++        - RequirePlatformSecurityFeatures
++
++    - name: Disable Credential Guard (LSA isolation)
++      ansible.windows.win_regedit:
++        path: HKLM:\SYSTEM\CurrentControlSet\Control\Lsa
++        name: LsaCfgFlags
++        data: 0
++        type: dword
++
++    - name: Disable Hyper-V hypervisor at boot
++      win_command: bcdedit /set hypervisorlaunchtype off
++
+     - name: Disable password expiration
+       win_command: net user Vagrant /expires:never
+diff --git a/windows_x86_64/Vagrantfile b/windows_x86_64/Vagrantfile
+index a68ee46..236c7cb 100644
+--- a/windows_x86_64/Vagrantfile
++++ b/windows_x86_64/Vagrantfile
+@@ -21,6 +21,8 @@ Vagrant.configure("2") do |config|
+     config.vm.box = BOX_NAME
+     # our box name in libvirt
+     config.vm.define VM_NAME
++    # first boot of a fresh box on IDE disk can exceed the 300s default
++    config.vm.boot_timeout = (ENV["VAGRANT_BOOT_TIMEOUT"] || 1200).to_i
+ 
+     # rsync doesn't work on WinRM
+     config.vm.synced_folder ".", "/vagrant", disabled: true
+diff --git a/windows_x86_64/kafl.yaml b/windows_x86_64/kafl.yaml
+index da1a257..08a5247 100644
+--- a/windows_x86_64/kafl.yaml
++++ b/windows_x86_64/kafl.yaml
+@@ -2,7 +2,7 @@
+ qemu_append: ''
+ qemu_memory: 4096
+ #qemu_image: '@format {env[HOME]}/.local/share/libvirt/images/windows_x86_64_vagrant-kafl-windows-{env[WIN_VERSION]}.img'
+-qemu_image: '@format {env[HOME]}/.local/share/libvirt/images/windows_x86_64_vagrant-kafl-windows-win11_26200.6584.img'
+-#qemu_image: '@format {env[HOME]}/.local/share/libvirt/images/windows_x86_64_vagrant-kafl-windows-win11_22621.382.img'
++#qemu_image: '@format {env[HOME]}/.local/share/libvirt/images/windows_x86_64_vagrant-kafl-windows-win11_26200.6584.img'
++qemu_image: '@format {env[HOME]}/.local/share/libvirt/images/windows_x86_64_vagrant-kafl-windows-win11_22621.382.img'
+ qemu_extra: '-monitor unix:/tmp/monitor.sock,server,nowait'
+ 
+diff --git a/windows_x86_64/src/NtExecutor/Makefile b/windows_x86_64/src/NtExecutor/Makefile
+index 2c61cd5..613b38b 100644
+--- a/windows_x86_64/src/NtExecutor/Makefile
++++ b/windows_x86_64/src/NtExecutor/Makefile
+@@ -2,7 +2,7 @@ CC = x86_64-w64-mingw32-g++
+ CFLAGS_BASE = -Wall -I"include" -static
+ LDFLAGS = -lntdll -lpsapi
+ TARGET = bin/NtExecutor.exe
+-SRCS = src/Alloc.cpp src/jsoncpp.cpp src/main.cpp src/Output.cpp src/RunSeed.cpp src/SetupArg.cpp
++SRCS = src/Alloc.cpp src/jsoncpp.cpp src/main.cpp src/Output.cpp src/RunSeed.cpp src/SetupArg.cpp src/Status.cpp
+ OBJS = $(SRCS:src/%.cpp=bin/%.o)
+ 
+ ## Default build: console subsystem
+diff --git a/windows_x86_64/src/NtExecutor/include/Status.h b/windows_x86_64/src/NtExecutor/include/Status.h
+new file mode 100644
+index 0000000..9c65a7f
+--- /dev/null
++++ b/windows_x86_64/src/NtExecutor/include/Status.h
+@@ -0,0 +1,55 @@
++#pragma once
++// Per-syscall return value (NTSTATUS) reporting to the kAFL host.
++//
++// The Nyx payload buffer pages are MAP_SHARED with the host SHM file and are
++// blacklisted from fast-reload snapshots (qemu/nyx/memory_access.c), so data the
++// guest writes there survives the snapshot restore and can be read by the host
++// after each execution. The host's JSON payload is limited to STATUS_REGION_OFF
++// bytes; the status region lives right after it.
++//
++// Layout (must match kafl_fuzzer/worker/ntstatus.py):
++//   status_header_t at payload_base + STATUS_REGION_OFF
++//   status_entry_t[STATUS_MAX_ENTRIES] immediately after the header
++#include <stdint.h>
++
++#define STATUS_REGION_OFF   (0x100000)            /* 1 MiB: end of JSON area   */
++#define STATUS_REGION_SIZE  (0x10000)             /* 64 KiB status area        */
++#define PAYLOAD_TOTAL_SIZE  (STATUS_REGION_OFF + STATUS_REGION_SIZE)
++
++#define STATUS_MAGIC        (0x5453544Eu)         /* 'NTST'                    */
++
++#define STATUS_TABLE_NT     (0)
++#define STATUS_TABLE_WIN32K (1)                   /* sysnum >= 0x1000          */
++
++#define STATUS_FLAG_RETURNED (1u << 0)            /* 0 => NO_RETURN            */
++#define STATUS_FLAG_OVERFLOW (1u << 1)            /* header: entries dropped   */
++#define STATUS_FLAG_HINT     (1u << 2)            /* entry: reserved = *hint_arg after the call */
++
++typedef struct {
++    uint32_t magic;      /* guest writes STATUS_MAGIC once it starts the run   */
++    uint32_t count;      /* number of valid entries                            */
++    uint32_t host_nonce; /* written by host before each execution              */
++    uint32_t done_nonce; /* guest copies host_nonce here after the last call   */
++    uint32_t flags;      /* STATUS_FLAG_OVERFLOW                               */
++    uint32_t reserved[3];
++} __attribute__((packed)) status_header_t;
++
++typedef struct {
++    uint16_t idx;        /* 1-based syscall index in the program ("idx")       */
++    uint8_t  table;      /* STATUS_TABLE_*                                     */
++    uint8_t  flags;      /* STATUS_FLAG_RETURNED                               */
++    uint32_t sysnum;
++    uint32_t value;      /* low 32 bits of rax                                 */
++    uint32_t reserved;
++} __attribute__((packed)) status_entry_t;
++
++#define STATUS_MAX_ENTRIES \
++    ((STATUS_REGION_SIZE - sizeof(status_header_t)) / sizeof(status_entry_t))
++
++void status_attach(void* region);                 /* region = base + OFF     */
++void status_begin(void);
++status_entry_t* status_pre_call(uint16_t idx, uint32_t sysnum);
++void status_post_call(status_entry_t* e, uint64_t rax);
++void status_set_hint(status_entry_t* e, uint32_t v);
++void status_end(void);
++void status_dump_stdout(void);                    /* reproduction mode only  */
+diff --git a/windows_x86_64/src/NtExecutor/src/RunSeed.cpp b/windows_x86_64/src/NtExecutor/src/RunSeed.cpp
+index 4875683..73de65e 100644
+--- a/windows_x86_64/src/NtExecutor/src/RunSeed.cpp
++++ b/windows_x86_64/src/NtExecutor/src/RunSeed.cpp
+@@ -13,6 +13,7 @@
+ #include "RunSeed.h"
+ #include <stdarg.h>
+ #include "nyx_api.h"
++#include "Status.h"
+ 
+ #ifndef _KAFL
+ #define HPRINTF(...) printf(__VA_ARGS__)
+@@ -107,14 +108,29 @@ void runSyscall(Json::Value* syscallJson, std::string& uid) {
+   //HPRINTF("Invoke syscall...\n");
+ 
+   SysId = sysNum;
++  status_entry_t* stEntry = status_pre_call((uint16_t)idx, (uint32_t)sysNum);
+   status = _NtWrapperArg(args[0], args[1], args[2], args[3], args[4], args[5], args[6], args[7], args[8], args[9], args[10]);
++  status_post_call(stEntry, status);
++  // ReturnLength-style hint: the host marks one pointer-to-scalar output arg ("hint_arg",
++  // 1-based); after the call we report the value the kernel wrote there (e.g. the required
++  // buffer size on STATUS_INFO_LENGTH_MISMATCH / BUFFER_TOO_SMALL).
++  {
++    int hintArg = syscallJson->get("hint_arg", 0).asInt();
++    if (hintArg >= 1 && hintArg <= argNum && args[hintArg - 1] != 0) {
++      status_set_hint(stEntry, *(volatile uint32_t*)(uintptr_t)args[hintArg - 1]);
++    }
++  }
+   if (!alloc_check_global_canary()) {
+ #ifdef _KAFL
+       kAFL_hypercall(HYPERCALL_KAFL_KASAN, 0);
+ #endif
+       ExitProcess(1);
+   }
++#if !defined(_KAFL) || defined(NTEXEC_TRACE)
++  // Per-syscall trace. Disabled in fuzzing builds (one hypercall per syscall);
++  // statuses reach the host via the payload-tail report (Status.h). Re-enable with -DNTEXEC_TRACE.
+   HPRINTF("%s, %d, %d, %x\n", uid.c_str(), sysNum, idx, status);
++#endif
+ 
+ 
+ }
+@@ -125,6 +141,7 @@ void runSeed(Json::Value* rootJson)
+     Json::Value* seedJson = nullptr;               
+ 
+     alloc_init_global_canary();
++    status_begin();
+ 
+     if (rootJson->isObject() && rootJson->isMember("syscalls")) {
+         uid      = (*rootJson)["uid"].asString();
+@@ -138,4 +155,5 @@ void runSeed(Json::Value* rootJson)
+         Json::Value& syscallJson = (*seedJson)[index];  // ← const 제거
+         runSyscall(&syscallJson, uid);                  // 타입 일치
+     }
++    status_end();
+ }
+diff --git a/windows_x86_64/src/NtExecutor/src/Status.cpp b/windows_x86_64/src/NtExecutor/src/Status.cpp
+new file mode 100644
+index 0000000..e56f59a
+--- /dev/null
++++ b/windows_x86_64/src/NtExecutor/src/Status.cpp
+@@ -0,0 +1,81 @@
++#include <stdio.h>
++#include "Status.h"
++
++static volatile status_header_t* g_hdr     = nullptr;
++static volatile status_entry_t*  g_entries = nullptr;
++
++void status_attach(void* region)
++{
++    g_hdr     = (volatile status_header_t*)region;
++    g_entries = (volatile status_entry_t*)((char*)region + sizeof(status_header_t));
++}
++
++void status_begin(void)
++{
++    if (!g_hdr) return;
++    /* host_nonce is owned by the host; everything else is reset per run */
++    g_hdr->count      = 0;
++    g_hdr->done_nonce = 0;
++    g_hdr->flags      = 0;
++    g_hdr->magic      = STATUS_MAGIC;
++}
++
++status_entry_t* status_pre_call(uint16_t idx, uint32_t sysnum)
++{
++    if (!g_hdr) return nullptr;
++    uint32_t n = g_hdr->count;
++    if (n >= STATUS_MAX_ENTRIES) {
++        g_hdr->flags |= STATUS_FLAG_OVERFLOW;
++        return nullptr;
++    }
++    volatile status_entry_t* e = &g_entries[n];
++    e->idx      = idx;
++    e->table    = (sysnum >= 0x1000) ? STATUS_TABLE_WIN32K : STATUS_TABLE_NT;
++    e->flags    = 0;              /* NO_RETURN until status_post_call() */
++    e->sysnum   = sysnum;
++    e->value    = 0;
++    e->reserved = 0;
++    /* publish the entry before entering the kernel, so a BugCheck/exception
++     * inside the syscall leaves a NO_RETURN record behind */
++    __atomic_thread_fence(__ATOMIC_SEQ_CST);
++    g_hdr->count = n + 1;
++    __atomic_thread_fence(__ATOMIC_SEQ_CST);
++    return (status_entry_t*)e;
++}
++
++void status_post_call(status_entry_t* e, uint64_t rax)
++{
++    if (!e) return;
++    volatile status_entry_t* ve = e;
++    ve->value  = (uint32_t)(rax & 0xffffffffu);
++    __atomic_thread_fence(__ATOMIC_SEQ_CST);
++    ve->flags |= STATUS_FLAG_RETURNED;
++}
++
++void status_set_hint(status_entry_t* e, uint32_t v)
++{
++    if (!e) return;
++    volatile status_entry_t* ve = e;
++    ve->reserved = v;
++    __atomic_thread_fence(__ATOMIC_SEQ_CST);
++    ve->flags |= STATUS_FLAG_HINT;
++}
++
++void status_end(void)
++{
++    if (!g_hdr) return;
++    __atomic_thread_fence(__ATOMIC_SEQ_CST);
++    g_hdr->done_nonce = g_hdr->host_nonce;
++}
++
++void status_dump_stdout(void)
++{
++    if (!g_hdr) return;
++    printf("[status] count=%u flags=0x%x\n", (unsigned)g_hdr->count, (unsigned)g_hdr->flags);
++    for (uint32_t i = 0; i < g_hdr->count && i < STATUS_MAX_ENTRIES; i++) {
++        volatile status_entry_t* e = &g_entries[i];
++        printf("[status] idx=%u table=%s sysnum=0x%x value=0x%08x%s\n",
++               (unsigned)e->idx, e->table ? "win32k" : "nt", (unsigned)e->sysnum,
++               (unsigned)e->value, (e->flags & STATUS_FLAG_RETURNED) ? "" : " NO_RETURN");
++    }
++}
+diff --git a/windows_x86_64/src/NtExecutor/src/main.cpp b/windows_x86_64/src/NtExecutor/src/main.cpp
+index d8e8b77..558b2d2 100644
+--- a/windows_x86_64/src/NtExecutor/src/main.cpp
++++ b/windows_x86_64/src/NtExecutor/src/main.cpp
+@@ -4,6 +4,7 @@
+ #include "Config.h"
+ #include "SyscallWrapper.h"
+ #include "RunSeed.h"
++#include "Status.h"
+ #include <stdio.h>
+ #include "json/json.h"
+ #include <windows.h>
+@@ -13,13 +14,15 @@
+ #include <psapi.h>
+ 
+ 
+-char jsonBuf[JSON_MAXLEN];
++// Nyx remaps the payload buffer page-wise (virt & PAGE_MASK), so it must be page aligned.
++// JSON area [0, STATUS_REGION_OFF) + NTSTATUS report area (see Status.h).
++char jsonBuf[PAYLOAD_TOTAL_SIZE] __attribute__((aligned(4096)));
+ 
+ #define ARRAY_SIZE 1024
+ 
+ #define INFO_SIZE                       (128 << 10)				/* 128KB info string */
+ 
+-#define PAYLOAD_MAX_SIZE (1024*1024)
++#define PAYLOAD_MAX_SIZE (PAYLOAD_TOTAL_SIZE)
+ 
+ #define IOCTL_KAFL_INPUT    (ULONG) CTL_CODE(FILE_DEVICE_UNKNOWN, 0x800, METHOD_NEITHER, FILE_ANY_ACCESS)
+ 
+@@ -124,6 +127,8 @@ UINT64 resolve_KeBugCheck(PCSTR kfunc){
+ }
+ 
+ 
++static uint32_t host_payload_size = 0;
++
+ void init_agent_handshake() {
+ 
+     hprintf("Initiate fuzzer handshake...\n");
+@@ -150,6 +155,7 @@ void init_agent_handshake() {
+ 	hprintf("\thost_config.payload_buffer_size: 0x%lx\n", host_config.payload_buffer_size);
+ 
+     /* reserved guest memory must be at least as large as host SHM view */
++	host_payload_size = host_config.payload_buffer_size;
+ 	if (PAYLOAD_MAX_SIZE < host_config.payload_buffer_size) {
+ 		habort("Insufficient guest payload buffer!\n");
+ 	}
+@@ -397,6 +403,13 @@ LONG WINAPI VectoredExceptionHandler(PEXCEPTION_POINTERS ExceptionInfo) {
+ 
+     DWORD exceptionCode = ExceptionInfo->ExceptionRecord->ExceptionCode;
+     PVOID exceptionAddress = ExceptionInfo->ExceptionRecord->ExceptionAddress;
++
++    // Informational exceptions (severity 01, e.g. DBG_PRINTEXCEPTION_C 0x40010006 raised by
++    // OutputDebugString/DbgPrint) are handled by the raiser's own __except and are not crashes.
++    // Pass them on instead of reporting a false KASAN crash.
++    if ((exceptionCode >> 30) == 1) {
++        return EXCEPTION_CONTINUE_SEARCH;
++    }
+     in_protected_section = false;
+ 
+ #ifdef _KAFL
+@@ -430,6 +443,13 @@ int main(int argc, char** argv)
+ 
+     /* submit the guest virtual address of the payload buffer */
+     kAFL_hypercall(HYPERCALL_KAFL_GET_PAYLOAD, (UINT64)jsonBuf);
++    if (host_payload_size >= PAYLOAD_TOTAL_SIZE) {
++        status_attach(jsonBuf + STATUS_REGION_OFF);
++        hprintf("NTSTATUS reporting enabled at payload offset 0x%x\n", STATUS_REGION_OFF);
++    } else {
++        hprintf("NTSTATUS reporting disabled: host payload buffer 0x%x < 0x%x\n",
++                (unsigned)host_payload_size, (unsigned)PAYLOAD_TOTAL_SIZE);
++    }
+ 
+     // Submit PT ranges
+     set_ip_ranges();
+@@ -487,7 +507,7 @@ int main(int argc, char** argv)
+     fseek(f, 0, SEEK_END);
+     long fsize = ftell(f);
+     fseek(f, 0, SEEK_SET);
+-    if (fsize <= 0 || fsize > PAYLOAD_MAX_SIZE) {
++    if (fsize <= 0 || fsize > STATUS_REGION_OFF) {
+         fprintf(stderr, "Invalid JSON size: %ld\n", fsize);
+         fclose(f);
+         return 1;
+@@ -511,6 +531,7 @@ int main(int argc, char** argv)
+     Json::CharReaderBuilder builder;
+     const std::unique_ptr<Json::CharReader> reader(builder.newCharReader());
+ 
++    status_attach(jsonBuf + STATUS_REGION_OFF);
+     in_protected_section = true;
+     if (!reader->parse((const char*)jsonBuf, (const char*)jsonBuf + fsize, &seedJson, &err)) {
+         in_protected_section = false;
+@@ -523,6 +544,7 @@ int main(int argc, char** argv)
+ 
+     runSeed(&seedJson);
+     in_protected_section = false;
++    status_dump_stdout();
+     if (veh_handle) {
+         RemoveVectoredExceptionHandler(veh_handle);
+     }

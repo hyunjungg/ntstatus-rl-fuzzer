@@ -1,0 +1,60 @@
+{
+ "main": {
+  "rule": {
+   "import_": 17.5,
+   "small": 5.0,
+   "mid": 6.2,
+   "big": 9.7
+  },
+  "random": {
+   "import_": 18.0,
+   "small": 5.1,
+   "mid": 5.8,
+   "big": 4.9
+  },
+  "ppo": {
+   "import_": 17.5,
+   "small": 5.1,
+   "mid": 5.5,
+   "big": 8.1
+  },
+  "ppo_res": {
+   "import_": 18.0,
+   "small": 5.0,
+   "mid": 4.9,
+   "big": 2.3
+  },
+  "sac": {
+   "import_": 17.6,
+   "small": 4.8,
+   "mid": 5.1,
+   "big": 7.7
+  },
+  "a2c": {
+   "import_": 17.8,
+   "small": 5.0,
+   "mid": 5.4,
+   "big": 5.2
+  }
+ },
+ "eval_long": {
+  "rule": {
+   "import_": 18.0,
+   "small": 6.4,
+   "mid": 6.2,
+   "big": 6.4
+  },
+  "random": {
+   "import_": 17.5,
+   "small": 6.8,
+   "mid": 6.5,
+   "big": 2.2
+  },
+  "ppo_res": {
+   "import_": 17.5,
+   "small": 6.7,
+   "mid": 5.8,
+   "big": 4.2
+  }
+ }
+}

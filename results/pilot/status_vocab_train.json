@@ -1,0 +1,53 @@
+{
+ "codes": [
+  "0xC0000008",
+  "0xC000000D",
+  "0xC0000005",
+  "0xC0000030",
+  "0xC0000003",
+  "0x00000000",
+  "0xC0000002",
+  "0xC0000061",
+  "0xC00000F2",
+  "0x80000002",
+  "0xC000000B",
+  "0x80000005",
+  "0xC0000004",
+  "0xC0000023",
+  "0xC0000024",
+  "0xC00000EF",
+  "0xC00000F0",
+  "0xC00000F1",
+  "0xC00000F3",
+  "0xC00000F4",
+  "0xC00000F5",
+  "0xC00000F6",
+  "0xC00000F7",
+  "0xC00000F8",
+  "0xC00000F9",
+  "0xC00000FA"
+ ],
+ "buckets": [
+  "BKT_0_000",
+  "BKT_1_000",
+  "BKT_2_000",
+  "BKT_2_043",
+  "BKT_3_000",
+  "BKT_3_046"
+ ],
+ "meta": {
+  "source_runs": [
+   "/home/hyunjung/work/Winkernel_RL/runs/pilot/seed1",
+   "/home/hyunjung/work/Winkernel_RL/runs/pilot/seed2",
+   "/home/hyunjung/work/Winkernel_RL/runs/pilot/seed3"
+  ],
+  "built_from": "train pool only",
+  "train_pool": "/home/hyunjung/work/Winkernel_RL/results/pools/train_pool.json",
+  "total_calls": 2208826,
+  "distinct_codes": 48,
+  "individual_codes": 26,
+  "covered_by_topk": 0.9539750980837784,
+  "truncated_at_max": false,
+  "coverage_target": 0.95
+ }
+}

@@ -1,0 +1,152 @@
+{
+ "rule": {
+  "NtPowerInformation": {
+   "union": 190,
+   "seeds": {
+    "1": 121,
+    "2": 33,
+    "3": 176
+   }
+  },
+  "NtQueryInformationToken": {
+   "union": 207,
+   "seeds": {
+    "1": 184,
+    "2": 156,
+    "3": 193
+   }
+  },
+  "MiCreateSectionCommon": {
+   "union": 0,
+   "seeds": {
+    "1": 0,
+    "2": 0,
+    "3": 0
+   }
+  },
+  "ExpApplyPriorityBoost": {
+   "union": 73,
+   "seeds": {
+    "1": 0,
+    "2": 73,
+    "3": 73
+   }
+  },
+  "NtNotifyChangeMultipleKeys": {
+   "union": 42,
+   "seeds": {
+    "1": 42,
+    "2": 0,
+    "3": 42
+   }
+  },
+  "_addrs": {
+   "union": 106041,
+   "seeds": {
+    "1": 97850,
+    "2": 82636,
+    "3": 90805
+   }
+  }
+ },
+ "ppo_res": {
+  "NtPowerInformation": {
+   "union": 187,
+   "seeds": {
+    "1": 107,
+    "2": 183,
+    "3": 33
+   }
+  },
+  "NtQueryInformationToken": {
+   "union": 121,
+   "seeds": {
+    "1": 64,
+    "2": 91,
+    "3": 93
+   }
+  },
+  "MiCreateSectionCommon": {
+   "union": 30,
+   "seeds": {
+    "1": 0,
+    "2": 30,
+    "3": 30
+   }
+  },
+  "ExpApplyPriorityBoost": {
+   "union": 73,
+   "seeds": {
+    "1": 73,
+    "2": 53,
+    "3": 0
+   }
+  },
+  "NtNotifyChangeMultipleKeys": {
+   "union": 42,
+   "seeds": {
+    "1": 42,
+    "2": 42,
+    "3": 0
+   }
+  },
+  "_addrs": {
+   "union": 110437,
+   "seeds": {
+    "1": 97170,
+    "2": 89149,
+    "3": 93645
+   }
+  }
+ },
+ "random": {
+  "NtPowerInformation": {
+   "union": 193,
+   "seeds": {
+    "1": 153,
+    "2": 136,
+    "3": 188
+   }
+  },
+  "NtQueryInformationToken": {
+   "union": 71,
+   "seeds": {
+    "1": 51,
+    "2": 62,
+    "3": 47
+   }
+  },
+  "MiCreateSectionCommon": {
+   "union": 30,
+   "seeds": {
+    "1": 30,
+    "2": 30,
+    "3": 30
+   }
+  },
+  "ExpApplyPriorityBoost": {
+   "union": 73,
+   "seeds": {
+    "1": 0,
+    "2": 73,
+    "3": 0
+   }
+  },
+  "NtNotifyChangeMultipleKeys": {
+   "union": 42,
+   "seeds": {
+    "1": 42,
+    "2": 42,
+    "3": 42
+   }
+  },
+  "_addrs": {
+   "union": 97677,
+   "seeds": {
+    "1": 91684,
+    "2": 88496,
+    "3": 90354
+   }
+  }
+ }
+}

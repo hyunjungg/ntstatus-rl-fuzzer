@@ -1,0 +1,1921 @@
+{
+"nt_codes": {
+"0xC0000008": 1185196,
+"0xC000000D": 874857,
+"0xC0000005": 345106,
+"0xC0000030": 124086,
+"0xC0000061": 111772,
+"0xC0000003": 106549,
+"0xC0000034": 74539,
+"0xC00000F4": 73855,
+"0x00000000": 71876,
+"0xC00000F1": 66613,
+"0xC00000F2": 54586,
+"0xC0190051": 42201,
+"0xC0000002": 41640,
+"0x80000002": 40288,
+"0xC019004E": 36837,
+"0xC0000024": 20838,
+"0xC000000B": 20601,
+"0xC00000F0": 17482,
+"0xC00000BB": 12868,
+"0xC000023C": 11366,
+"0xC0000078": 9499,
+"0xC0000022": 7469,
+"0xC00000EF": 6652,
+"0xC0000033": 6507,
+"0xC0000045": 4586,
+"0xC0000354": 3938,
+"0xC000009A": 3682,
+"0xC0000019": 3399,
+"0x80000014": 3278,
+"0xC0000039": 3001,
+"0xC000003A": 2451,
+"0xC000005C": 2180,
+"0xC00000F3": 2114,
+"0xC00000F5": 2068,
+"0xC0000266": 1877,
+"0xC0460001": 1519,
+"0xC0000017": 1504,
+"0xC0000004": 1261,
+"0x80430006": 923,
+"0x00000001": 893,
+"0xC0000141": 853,
+"0xC0000258": 833,
+"0x00000102": 802,
+"0xC0000001": 798,
+"0xC0000428": 682,
+"0xC0000018": 191,
+"0xC019003B": 137,
+"0x8000001A": 121,
+"0xC0000245": 117,
+"0x80000005": 100,
+"0xC0000010": 75,
+"0xC00000E6": 44,
+"0xC019004F": 28,
+"0xC0460003": 18,
+"0xC000003B": 12,
+"0xC00000A0": 12,
+"0xC0000058": 9,
+"0x40000019": 6,
+"0xC0000023": 6
+},
+"no_return": 82,
+"win32k_calls": 8618116,
+"execs": 1480801,
+"per_syscall": {
+"ntdll!NtOpenProcess": {
+"0xC0000030": 119128,
+"0xC0000005": 3963,
+"0xC000000B": 19016
+},
+"ntdll!NtDuplicateToken": {
+"0xC000000D": 118468,
+"0xC0000005": 1,
+"0xC0000008": 6
+},
+"ntdll!NtCreateKeyTransacted": {
+"0xC0000008": 45366,
+"0xC0000024": 219
+},
+"ntdll!NtOpenSection": {
+"0xC000000D": 25768,
+"0xC0000005": 533
+},
+"ntdll!NtOpenTransaction": {
+"0xC019004E": 36837,
+"0xC0000005": 1724,
+"0xC0000008": 4146,
+"0xC000000D": 1599,
+"0xC0000024": 309
+},
+"ntdll!NtOpenResourceManager": {
+"0xC0000008": 22812,
+"0xC0000005": 285,
+"0xC000000D": 495,
+"0xC019004F": 28,
+"0xC0000024": 137
+},
+"ntdll!NtLoadKeyEx": {
+"0xC00000F1": 45586,
+"0xC0000061": 86,
+"0xC0000005": 25
+},
+"ntdll!NtOpenSymbolicLinkObject": {
+"0xC000000D": 36499,
+"0xC0000005": 801
+},
+"ntdll!NtCreateTransactionManager": {
+"0xC000000D": 96448,
+"0xC0000005": 6307,
+"0x00000000": 4588,
+"0xC0000061": 374,
+"0xC0000024": 316,
+"0xC0000033": 62,
+"0xC0000034": 11678,
+"0xC000003A": 14,
+"0xC000023C": 2973,
+"0xC0000039": 1756
+},
+"ntdll!NtCreateFile": {
+"0xC000000D": 26355
+},
+"ntdll!NtOpenDirectoryObject": {
+"0xC000000D": 33047,
+"0xC0000005": 750
+},
+"ntdll!NtCreateDirectoryObject": {
+"0xC000000D": 31657,
+"0xC0000005": 758,
+"0xC0000061": 642,
+"0x00000000": 2927
+},
+"ntdll!NtDuplicateObject": {
+"0xC0000008": 212725,
+"0xC0000024": 751
+},
+"ntdll!NtCreateEvent": {
+"0xC000000D": 23462,
+"0xC0000005": 300
+},
+"ntdll!NtCreateTransaction": {
+"0xC000000D": 23179,
+"0xC0000005": 315
+},
+"ntdll!NtOpenThreadToken": {
+"0xC0000008": 49855,
+"0xC0000005": 2488,
+"0xC0000024": 162
+},
+"ntdll!NtOpenKey": {
+"0xC000000D": 22371,
+"0xC0000005": 1516
+},
+"ntdll!NtCreateTimer": {
+"0xC00000F2": 28719,
+"0xC000000D": 33,
+"0x00000000": 10,
+"0xC0000005": 3
+},
+"ntdll!NtCreateEnlistment": {
+"0xC0000008": 43463,
+"0xC0000005": 634,
+"0xC0000024": 195
+},
+"ntdll!NtCreateSection": {
+"0xC00000F4": 48016
+},
+"ntdll!NtRemoveIoCompletionEx": {
+"0xC0000008": 18618,
+"0xC000000D": 1637,
+"0xC0000005": 578,
+"0xC0000024": 127
+},
+"ntdll!NtOpenThreadTokenEx": {
+"0xC0000008": 31048,
+"0xC0000005": 425,
+"0xC0000024": 161
+},
+"ntdll!NtCreateSectionEx": {
+"0xC00000F4": 24977
+},
+"ntdll!NtOpenProcessToken": {
+"0xC0000008": 126072,
+"0xC0000005": 17699,
+"0xC0000024": 11416
+},
+"ntdll!NtCreateRegistryTransaction": {
+"0xC000000D": 30400,
+"0xC0000005": 3,
+"0x00000000": 8,
+"0xC0000061": 6
+},
+"ntdll!NtOpenTimer": {
+"0xC000000D": 34032,
+"0xC0000005": 747
+},
+"ntdll!NtOpenKeyTransactedEx": {
+"0xC0000008": 34092,
+"0xC0000024": 187
+},
+"ntdll!NtOpenTransactionManager": {
+"0xC0190051": 42201,
+"0xC0000039": 1237,
+"0xC0000005": 708,
+"0xC000000D": 512,
+"0xC0000033": 14
+},
+"ntdll!NtOpenFile": {
+"0xC000000D": 27598
+},
+"ntdll!NtOpenKeyEx": {
+"0xC00000F2": 21531,
+"0xC000000D": 15,
+"0xC0000005": 2
+},
+"ntdll!NtOpenEnlistment": {
+"0xC0000008": 24484,
+"0xC0000005": 285,
+"0xC000000D": 494,
+"0xC0000024": 150
+},
+"ntdll!NtOpenKeyTransacted": {
+"0xC0000008": 32800,
+"0xC0000024": 178
+},
+"ntdll!NtOpenProcessTokenEx": {
+"0xC0000008": 205856,
+"0xC0000005": 10549,
+"0xC0000024": 3294
+},
+"ntdll!NtOpenEvent": {
+"0xC000000D": 82617,
+"0xC0000005": 36553
+},
+"ntdll!NtOpenRegistryTransaction": {
+"0xC000000D": 23203,
+"0xC0000005": 428
+},
+"ntdll!NtCreateResourceManager": {
+"0xC000000D": 27537,
+"0xC0000005": 16029
+},
+"ntdll!NtCreateKey": {
+"0xC000000D": 36253,
+"0xC0000005": 3913
+},
+"ntdll!NtFilterToken": {
+"0xC0000005": 9195,
+"0xC0000078": 9467,
+"0xC000000D": 443,
+"0xC0000008": 44
+},
+"ntdll!NtAccessCheckAndAuditAlarm": {
+"0xC000005C": 2180
+},
+"ntdll!NtQueryInformationTransactionManager": {
+"0xC0000003": 1843,
+"0xC0000004": 1
+},
+"ntdll!NtQueryMultipleValueKey": {
+"0xC0000008": 2049,
+"0xC0000024": 14
+},
+"ntdll!NtAlpcOpenSenderProcess": {
+"0xC0000008": 807,
+"0xC0000024": 1
+},
+"ntdll!NtAlpcCreateSectionView": {
+"0xC000000D": 1891,
+"0x80000002": 12
+},
+"ntdll!NtSinglePhaseReject": {
+"0xC0000008": 2258,
+"0xC0000024": 9
+},
+"ntdll!NtSetInformationThread": {
+"0xC0000003": 4491,
+"0xC0000004": 1
+},
+"ntdll!NtUnloadKey": {
+"0xC0000061": 8303
+},
+"ntdll!NtWriteVirtualMemory": {
+"0xC0000005": 3736,
+"0xC0000008": 16,
+"0x00000000": 7
+},
+"ntdll!NtTraceControl": {
+"0xC0000005": 889,
+"0xC0000010": 75
+},
+"ntdll!NtCancelSynchronousIoFile": {
+"0xC0000008": 5282,
+"0xC0000005": 89,
+"0xC0000024": 139
+},
+"ntdll!NtUnloadKey2": {
+"0xC0000061": 12941
+},
+"ntdll!NtRaiseHardError": {
+"0xC00000F0": 1965
+},
+"ntdll!NtFreeUserPhysicalPages": {
+"0xC0000008": 3090,
+"0xC0000005": 84,
+"0xC0000024": 19,
+"0xC00000F0": 6
+},
+"ntdll!NtSetSystemTime": {
+"0xC0000061": 1251,
+"0x00000000": 2536
+},
+"ntdll!NtReadOnlyEnlistment": {
+"0xC0000008": 2048,
+"0xC0000024": 16
+},
+"ntdll!NtWaitHighEventPair": {
+"0xC0000002": 6527
+},
+"ntdll!NtAlpcDeleteSectionView": {
+"0xC000000D": 862
+},
+"ntdll!NtSetSystemPowerState": {
+"0xC000000D": 8225
+},
+"ntdll!NtSerializeBoot": {
+"0xC0000061": 1235
+},
+"ntdll!NtCreatePrivateNamespace": {
+"0xC000000D": 2144,
+"0xC0000005": 88
+},
+"ntdll!NtDeleteFile": {
+"0xC000000D": 4998
+},
+"ntdll!NtCreateDirectoryObjectEx": {
+"0xC00000F3": 2114,
+"0xC000000D": 2
+},
+"ntdll!NtSetSystemEnvironmentValueEx": {
+"0xC0000002": 1055
+},
+"ntdll!NtReleaseSemaphore": {
+"0xC0000008": 1214,
+"0xC000000D": 1103,
+"0xC0000024": 8
+},
+"ntdll!NtQueryKey": {
+"0xC000000D": 2018
+},
+"ntdll!NtSetTimerEx": {
+"0xC0000003": 2020,
+"0xC0000004": 6
+},
+"ntdll!NtQueryDirectoryFileEx": {
+"0xC0000003": 2164,
+"0xC0000005": 25
+},
+"ntdll!NtQueryInformationWorkerFactory": {
+"0xC0000003": 916
+},
+"ntdll!NtYieldExecution": {
+"0x00000000": 3685
+},
+"ntdll!NtGetCachedSigningLevel": {
+"0xC000000D": 5944,
+"0xC0000008": 97,
+"0xC0000024": 15
+},
+"ntdll!NtReadRequestData": {
+"0xC0000005": 1228
+},
+"ntdll!NtMapCMFModule": {
+"0xC000000D": 2505
+},
+"ntdll!NtMapViewOfSection": {
+"0xC0000045": 2512,
+"0xC0000008": 578,
+"0xC000000D": 9,
+"0xC0000024": 1
+},
+"ntdll!NtQueryAttributesFile": {
+"0xC000000D": 824,
+"0xC0000005": 30
+},
+"ntdll!NtSetCachedSigningLevel": {
+"0xC00000EF": 214,
+"0xC000000D": 1120,
+"0xC00000F0": 1026,
+"0xC00000F2": 1123,
+"0xC0000005": 24,
+"0xC0000022": 12
+},
+"ntdll!NtClearEvent": {
+"0xC0000008": 2034,
+"0xC0000024": 30
+},
+"ntdll!NtPrivilegeObjectAuditAlarm": {
+"0xC0000061": 2029
+},
+"ntdll!NtWaitLowEventPair": {
+"0xC0000002": 4615
+},
+"ntdll!NtPrePrepareEnlistment": {
+"0xC0000008": 2267,
+"0xC0000024": 20
+},
+"ntdll!NtCreateProfileEx": {
+"0xC000000D": 1686,
+"0xC00000F5": 1
+},
+"ntdll!NtOpenEventPair": {
+"0xC0000002": 830
+},
+"ntdll!NtQueryInformationTransaction": {
+"0xC0000003": 2002,
+"0xC0000004": 1
+},
+"ntdll!NtWriteFileGather": {
+"0xC0000008": 2858,
+"0xC0000024": 12
+},
+"ntdll!NtAllocateUserPhysicalPages": {
+"0xC00000F0": 3755,
+"0xC0000005": 689,
+"0xC0000008": 3964,
+"0x00000000": 8
+},
+"ntdll!NtAccessCheckByTypeResultList": {
+"0xC0000005": 2019,
+"0xC0000008": 6,
+"0xC00000E6": 23,
+"0xC000000D": 14
+},
+"ntdll!NtQueryDirectoryObject": {
+"0xC0000008": 1367,
+"0xC0000005": 79
+},
+"ntdll!NtSetInformationWorkerFactory": {
+"0xC0000003": 931
+},
+"ntdll!NtEnumerateKey": {
+"0xC000000D": 2353
+},
+"ntdll!NtRollbackEnlistment": {
+"0xC0000008": 7425,
+"0xC0000024": 19
+},
+"ntdll!NtFlushProcessWriteBuffers": {
+"0x00000000": 992
+},
+"ntdll!NtPrivilegeCheck": {
+"0xC0000008": 2031,
+"0xC0000024": 26
+},
+"ntdll!NtNotifyChangeKey": {
+"0xC000000D": 2189,
+"0xC0000005": 87
+},
+"ntdll!NtFlushBuffersFileEx": {
+"0xC0000008": 2517,
+"0xC0000024": 17
+},
+"ntdll!NtRenameKey": {
+"0xC000000D": 2696,
+"0xC0000005": 158,
+"0xC0000008": 12
+},
+"ntdll!NtQueryEaFile": {
+"0xC0000005": 440,
+"0x80000014": 3278,
+"0xC0000008": 62,
+"0xC000009A": 19
+},
+"ntdll!NtOpenIoCompletion": {
+"0xC0000005": 897
+},
+"ntdll!NtSetInformationToken": {
+"0xC0000003": 2092,
+"0xC0000008": 6
+},
+"ntdll!NtTerminateJobObject": {
+"0xC0000008": 2858,
+"0xC0000024": 10
+},
+"ntdll!NtSetEvent": {
+"0xC0000008": 2573,
+"0xC0000024": 21
+},
+"ntdll!NtSetQuotaInformationFile": {
+"0xC0000008": 1987,
+"0xC0000005": 67,
+"0xC0000024": 18
+},
+"ntdll!NtNotifyChangeMultipleKeys": {
+"0xC000000D": 2090
+},
+"ntdll!NtSetInformationResourceManager": {
+"0xC0000003": 2745
+},
+"ntdll!NtDeletePrivateNamespace": {
+"0xC0000008": 2918,
+"0xC0000024": 11
+},
+"ntdll!NtRollbackComplete": {
+"0xC0000008": 3183,
+"0xC0000024": 14
+},
+"ntdll!NtStartProfile": {
+"0xC0000008": 848,
+"0xC0000024": 10
+},
+"ntdll!NtCreateThread": {
+"0xC0000005": 1110
+},
+"ntdll!NtQuerySystemInformation": {
+"0xC0000005": 917,
+"0xC0000003": 36
+},
+"ntdll!NtModifyBootEntry": {
+"0xC0000002": 1003
+},
+"ntdll!NtAccessCheck": {
+"0xC0000005": 2093,
+"0xC00000E6": 6,
+"0xC0000008": 6
+},
+"ntdll!NtLoadDriver": {
+"0xC0000061": 914,
+"0xC000000D": 55
+},
+"ntdll!NtFsControlFile": {
+"0xC0000008": 2067,
+"0xC0000005": 77,
+"0xC0000024": 15
+},
+"ntdll!NtFlushVirtualMemory": {
+"0xC000000D": 2088,
+"0xC0000005": 351,
+"0xC0000008": 2925
+},
+"ntdll!NtOpenJobObject": {
+"0xC000000D": 2013,
+"0xC0000005": 46
+},
+"ntdll!NtReplyWaitReceivePort": {
+"0xC0000005": 228,
+"0x80000002": 591
+},
+"ntdll!NtPrePrepareComplete": {
+"0xC0000008": 2258,
+"0xC0000024": 17
+},
+"ntdll!NtSetInformationVirtualMemory": {
+"0xC00000F0": 2212,
+"0xC00000F4": 6
+},
+"ntdll!NtDeleteValueKey": {
+"0xC0000008": 2990,
+"0xC0000024": 11
+},
+"ntdll!NtCreateJobSet": {
+"0xC00000BB": 2525
+},
+"ntdll!NtOpenSemaphore": {
+"0xC000000D": 2817,
+"0xC0000005": 57
+},
+"ntdll!NtQueryInformationProcess": {
+"0xC0000003": 2035,
+"0xC0000008": 12
+},
+"ntdll!NtWaitForKeyedEvent": {
+"0xC0000005": 552,
+"0xC00000EF": 395
+},
+"ntdll!NtReadVirtualMemory": {
+"0xC0000008": 1766,
+"0xC0000005": 164,
+"0x00000000": 18,
+"0xC0000024": 19
+},
+"ntdll!NtQuerySecurityObject": {
+"0xC0000005": 2236,
+"0xC0000008": 205
+},
+"ntdll!NtGetDevicePowerState": {
+"0xC0000008": 2044,
+"0xC0000005": 62,
+"0xC0000024": 14
+},
+"ntdll!NtCancelWaitCompletionPacket": {
+"0xC0000008": 896,
+"0xC0000024": 4,
+"0x00000000": 2
+},
+"ntdll!NtCancelIoFile": {
+"0xC0000008": 2580,
+"0xC0000005": 89,
+"0xC0000024": 15
+},
+"ntdll!NtSetInformationKey": {
+"0xC0000003": 7178,
+"0xC0000004": 10
+},
+"ntdll!NtCopyFileChunk": {
+"0xC000000D": 4936
+},
+"ntdll!NtSetInformationFile": {
+"0xC0000003": 4969
+},
+"ntdll!NtRequestWaitReplyPort": {
+"0xC0000008": 848,
+"0xC0000024": 2
+},
+"ntdll!NtSetInformationEnlistment": {
+"0xC0000003": 3704,
+"0xC0000008": 1
+},
+"ntdll!NtSetEventBoostPriority": {
+"0xC0000008": 805,
+"0xC0000024": 13
+},
+"ntdll!NtAddDriverEntry": {
+"0xC0000002": 776
+},
+"ntdll!NtLoadKey3": {
+"0xC0000005": 104,
+"0x80000002": 1214
+},
+"ntdll!NtExtendSection": {
+"0x80000002": 853,
+"0xC0000005": 710
+},
+"ntdll!NtWaitForWorkViaWorkerFactory": {
+"0xC000000D": 862,
+"0x80000002": 40,
+"0xC0000005": 1
+},
+"ntdll!NtQueryDefaultUILanguage": {
+"0xC0000005": 5213
+},
+"ntdll!NtPrepareComplete": {
+"0xC0000008": 10235,
+"0xC0000024": 14
+},
+"ntdll!NtFindAtom": {
+"0xC000000D": 3194,
+"0xC0000034": 165,
+"0xC0000033": 6
+},
+"ntdll!NtAdjustGroupsToken": {
+"0xC0000005": 1939,
+"0xC0000008": 69,
+"0xC0000078": 1,
+"0xC0000024": 1
+},
+"ntdll!NtShutdownSystem": {
+"0xC000000D": 1012,
+"0xC0000061": 6
+},
+"ntdll!NtQueryInformationEnlistment": {
+"0xC0000003": 4759,
+"0xC0000008": 1
+},
+"ntdll!NtStopProfile": {
+"0xC0000008": 1622,
+"0xC0000024": 20
+},
+"ntdll!NtAdjustPrivilegesToken": {
+"0xC0000005": 2237,
+"0xC0000008": 123,
+"0xC000000D": 7
+},
+"ntdll!NtAllocateLocallyUniqueId": {
+"0x00000000": 844,
+"0xC0000005": 67
+},
+"ntdll!NtQuerySection": {
+"0xC0000005": 203,
+"0xC0000003": 1949,
+"0xC0000008": 51
+},
+"ntdll!NtSetInformationTransactionManager": {
+"0xC0000003": 3055
+},
+"ntdll!NtWriteFile": {
+"0xC0000008": 2048,
+"0xC0000024": 20
+},
+"ntdll!NtCreateNamedPipeFile": {
+"0x80000002": 2226
+},
+"ntdll!NtPssCaptureVaSpaceBulk": {
+"0x80000002": 1448,
+"0xC0000005": 2468,
+"0xC0000004": 8
+},
+"ntdll!NtDeviceIoControlFile": {
+"0xC0000008": 2341,
+"0xC0000005": 45,
+"0xC0000024": 12
+},
+"ntdll!NtAdjustTokenClaimsAndDeviceGroups": {
+"0xC0000002": 850
+},
+"ntdll!NtSubscribeWnfStateChange": {
+"0xC0000005": 1408
+},
+"ntdll!NtReadFile": {
+"0xC0000008": 2470,
+"0xC0000024": 20
+},
+"ntdll!NtCreateJobObject": {
+"0xC000000D": 3650,
+"0x00000000": 1761,
+"0xC0000061": 104,
+"0xC0000005": 1768
+},
+"ntdll!NtAddAtom": {
+"0xC000000D": 1016,
+"0xC0000005": 1358
+},
+"ntdll!NtCommitEnlistment": {
+"0xC0000008": 2299,
+"0xC0000024": 32
+},
+"ntdll!NtSetHighWaitLowEventPair": {
+"0xC0000002": 849
+},
+"ntdll!NtQueryPerformanceCounter": {
+"0xC0000005": 285,
+"0x80000002": 676
+},
+"ntdll!NtQuerySystemEnvironmentValueEx": {
+"0xC0000061": 1015
+},
+"ntdll!NtQueryQuotaInformationFile": {
+"0xC0000266": 1877,
+"0xC0000005": 304,
+"0xC0000078": 31,
+"0xC000009A": 21
+},
+"ntdll!NtRemoveProcessDebug": {
+"0xC0000008": 1989,
+"0xC0000024": 25
+},
+"ntdll!NtDeleteBootEntry": {
+"0xC0000002": 1014
+},
+"ntdll!NtGetWriteWatch": {
+"0xC00000F0": 859
+},
+"ntdll!NtSetIoCompletionEx": {
+"0xC0000008": 3519,
+"0xC0000024": 16
+},
+"ntdll!NtSetInformationTransaction": {
+"0xC0000003": 2033,
+"0xC0000024": 1
+},
+"ntdll!NtLoadEnclaveData": {
+"0xC00000F0": 3933,
+"0xC0000004": 205,
+"0xC00000F2": 66,
+"0xC0000005": 41
+},
+"ntdll!NtSaveKeyEx": {
+"0xC0000061": 3927
+},
+"ntdll!NtSetDefaultLocale": {
+"0x00000000": 8169
+},
+"ntdll!NtSetEaFile": {
+"0xC0000008": 3593,
+"0xC0000005": 73,
+"0xC0000024": 17
+},
+"ntdll!NtClose": {
+"0xC0000008": 1990,
+"0x00000000": 22
+},
+"ntdll!NtQueryEvent": {
+"0xC0000003": 5082
+},
+"ntdll!NtEnumerateDriverEntries": {
+"0xC0000002": 934
+},
+"ntdll!NtReplyWaitReplyPort": {
+"0xC0000008": 953,
+"0xC0000024": 3
+},
+"ntdll!NtReadFileScatter": {
+"0xC0000008": 9589,
+"0xC0000024": 30
+},
+"ntdll!NtCommitComplete": {
+"0xC0000008": 1996,
+"0xC0000024": 12
+},
+"ntdll!NtSetVolumeInformationFile": {
+"0xC0000003": 3759
+},
+"ntdll!NtEnumerateTransactionObject": {
+"0xC0000005": 1034,
+"0xC000000D": 1257
+},
+"ntdll!NtCreateIoCompletion": {
+"0x80000002": 1855,
+"0xC0000005": 404,
+"0x00000000": 7
+},
+"ntdll!NtRestoreKey": {
+"0xC0000061": 4930
+},
+"ntdll!NtCreateIoRing": {
+"0xC0000005": 953,
+"0xC0460003": 18,
+"0xC0000023": 1
+},
+"ntdll!NtUnsubscribeWnfStateChange": {
+"0xC0000005": 899
+},
+"ntdll!NtCreateTimer2": {
+"0xC00000F2": 2168,
+"0xC00000F1": 13
+},
+"ntdll!NtRequestPort": {
+"0xC0000008": 923,
+"0xC0000024": 5
+},
+"ntdll!NtQueryDefaultLocale": {
+"0x00000000": 823,
+"0xC0000005": 37
+},
+"ntdll!NtSetTimerResolution": {
+"0x00000000": 14786,
+"0xC0000005": 324,
+"0xC0000245": 117
+},
+"ntdll!NtAccessCheckByTypeResultListAndAuditAlarmByHandle": {
+"0xC000000D": 2046
+},
+"ntdll!NtCreateWaitablePort": {
+"0xC0000005": 1104
+},
+"ntdll!NtUnmapViewOfSection": {
+"0xC0000019": 3386,
+"0xC0000008": 50,
+"0xC0000024": 1
+},
+"ntdll!NtCompareTokens": {
+"0xC0000005": 1266
+},
+"ntdll!NtQueryInformationThread": {
+"0xC0000003": 2437,
+"0xC0000004": 5
+},
+"ntdll!NtUmsThreadYield": {
+"0xC00000BB": 5673
+},
+"ntdll!NtPrivilegedServiceAuditAlarm": {
+"0xC0000061": 2101
+},
+"ntdll!NtNotifyChangeDirectoryFileEx": {
+"0xC000000D": 1763,
+"0xC0000005": 204,
+"0xC0000008": 13
+},
+"ntdll!NtRenameTransactionManager": {
+"0xC0000033": 6425,
+"0xC0000034": 59468,
+"0xC0000005": 21293,
+"0xC000023C": 8393,
+"0xC0000024": 174,
+"0xC000000D": 23,
+"0x80000005": 100,
+"0xC000003A": 2437,
+"0xC0000039": 8,
+"0xC000003B": 12
+},
+"ntdll!NtSetInformationSymbolicLink": {
+"0xC0000008": 1351,
+"0xC0000024": 2
+},
+"ntdll!NtRollforwardTransactionManager": {
+"0xC0000008": 2457,
+"0xC019003B": 5,
+"0xC0000024": 12,
+"0xC0000022": 5
+},
+"ntdll!NtWriteRequestData": {
+"0xC0000005": 4749
+},
+"ntdll!NtChangeThreadState": {
+"0xC000000D": 853,
+"0xC0000004": 7
+},
+"ntdll!NtQueryObject": {
+"0xC0000008": 4629,
+"0xC0000005": 231,
+"0xC0000003": 30
+},
+"ntdll!NtAccessCheckByTypeAndAuditAlarm": {
+"0xC000000D": 867
+},
+"ntdll!NtSignalAndWaitForSingleObject": {
+"0xC0000008": 3194,
+"0xC0000022": 26
+},
+"ntdll!NtFlushBuffersFile": {
+"0xC0000008": 2040,
+"0xC0000024": 31
+},
+"ntdll!NtDeleteObjectAuditAlarm": {
+"0xC0000061": 873,
+"0x00000000": 7
+},
+"ntdll!NtQueryInformationByName": {
+"0xC0000003": 1920,
+"0xC000000D": 6
+},
+"ntdll!NtPrepareEnlistment": {
+"0xC0000008": 1962,
+"0xC0000024": 20
+},
+"ntdll!NtOpenThread": {
+"0xC0000030": 4928,
+"0xC0000005": 269
+},
+"ntdll!NtRollbackTransaction": {
+"0xC0000008": 12936,
+"0xC0000024": 19
+},
+"ntdll!NtAlpcImpersonateClientOfPort": {
+"0x80000002": 832,
+"0xC0000005": 264
+},
+"ntdll!NtReleaseWorkerFactoryWorker": {
+"0xC0000008": 908,
+"0xC0000024": 7
+},
+"ntdll!NtNotifyChangeDirectoryFile": {
+"0xC0000005": 2104,
+"0xC000000D": 12,
+"0xC0000008": 1
+},
+"ntdll!NtSetSystemEnvironmentValue": {
+"0x80000002": 874,
+"0xC0000005": 623
+},
+"ntdll!NtResumeThread": {
+"0xC0000008": 2928,
+"0xC0000024": 19
+},
+"ntdll!NtAddAtomEx": {
+"0xC000000D": 1505
+},
+"ntdll!NtCreateMailslotFile": {
+"0xC000000D": 917,
+"0xC0000005": 6
+},
+"ntdll!NtCompareObjects": {
+"0xC0000008": 4856,
+"0x00000000": 31
+},
+"ntdll!NtCreateThreadStateChange": {
+"0xC0000005": 1138
+},
+"ntdll!NtReleaseMutant": {
+"0xC0000005": 2072,
+"0xC0000008": 6
+},
+"ntdll!NtConvertBetweenAuxiliaryCounterAndPerformanceCounter": {
+"0xC00000BB": 2252,
+"0xC0000005": 96
+},
+"ntdll!NtQueryAuxiliaryCounterFrequency": {
+"0xC00000BB": 1134,
+"0xC0000005": 55
+},
+"ntdll!NtFlushKey": {
+"0xC0000008": 2532,
+"0xC0000024": 16
+},
+"ntdll!NtQueryInformationToken": {
+"0xC0000003": 1880,
+"0xC0000005": 222,
+"0xC0000061": 6
+},
+"ntdll!NtOpenKeyedEvent": {
+"0x80000002": 5436,
+"0xC0000005": 32890
+},
+"ntdll!NtDisableLastKnownGood": {
+"0xC0000061": 3846
+},
+"ntdll!NtMapViewOfSectionEx": {
+"0xC0000045": 2074,
+"0xC0000008": 6
+},
+"ntdll!NtMakePermanentObject": {
+"0xC0000061": 893
+},
+"ntdll!NtSetInformationDebugObject": {
+"0xC0000005": 865
+},
+"ntdll!NtQueryMutant": {
+"0xC0000003": 1379,
+"0xC0000004": 7
+},
+"ntdll!NtCreateProfile": {
+"0xC000000D": 5465,
+"0xC00000BB": 6
+},
+"ntdll!NtInitiatePowerAction": {
+"0xC0000061": 1040
+},
+"ntdll!NtQueryOpenSubKeys": {
+"0xC0000005": 2049
+},
+"ntdll!NtSecureConnectPort": {
+"0xC0000005": 911
+},
+"ntdll!NtGetCompleteWnfStateSubscription": {
+"0xC000000D": 1269
+},
+"ntdll!NtLoadKey2": {
+"0xC00000F1": 7584,
+"0xC0000061": 34,
+"0xC00000F5": 9
+},
+"ntdll!NtSetIRTimer": {
+"0xC0000005": 2130,
+"0xC0000008": 2
+},
+"ntdll!NtPropagationComplete": {
+"0xC0000005": 2398,
+"0xC0000008": 31,
+"0xC000009A": 80
+},
+"ntdll!NtResumeProcess": {
+"0xC0000008": 893,
+"0xC0000024": 5
+},
+"ntdll!NtQueryPortInformationProcess": {
+"0x00000001": 881
+},
+"ntdll!NtAlpcCreatePort": {
+"0xC0000005": 792
+},
+"ntdll!NtSetTimer2": {
+"0xC0000005": 899,
+"0xC00000F0": 7
+},
+"ntdll!NtQueryInformationJobObject": {
+"0xC0000003": 2564,
+"0xC0000004": 4
+},
+"ntdll!NtQueryInformationResourceManager": {
+"0xC0000003": 2304
+},
+"ntdll!NtImpersonateAnonymousToken": {
+"0xC0000008": 2389,
+"0xC0000024": 21
+},
+"ntdll!NtCreateIRTimer": {
+"0xC0000005": 858
+},
+"ntdll!NtCommitRegistryTransaction": {
+"0xC000000D": 8570,
+"0xC0000008": 22
+},
+"ntdll!NtIsUILanguageComitted": {
+"0x00000000": 2155
+},
+"ntdll!NtAcceptConnectPort": {
+"0xC0000005": 9313
+},
+"ntdll!NtCreateWaitCompletionPacket": {
+"0xC0000005": 899
+},
+"ntdll!NtSetDebugFilterState": {
+"0xC0000022": 897
+},
+"ntdll!NtUnmapViewOfSectionEx": {
+"0xC00000F1": 10745,
+"0xC0000019": 13,
+"0xC0000008": 5
+},
+"ntdll!NtCreateSemaphore": {
+"0xC000000D": 1963,
+"0xC0000005": 28,
+"0x00000000": 8
+},
+"ntdll!NtAccessCheckByType": {
+"0xC0000005": 1954,
+"0xC00000E6": 15
+},
+"ntdll!NtAllocateReserveObject": {
+"0xC0000005": 906
+},
+"ntdll!NtLockFile": {
+"0xC0000008": 12947,
+"0xC0000024": 15
+},
+"ntdll!NtGetContextThread": {
+"0xC0000008": 4577,
+"0xC0000024": 16
+},
+"ntdll!NtQueryDirectoryFile": {
+"0xC0000003": 2082,
+"0xC0000005": 14
+},
+"ntdll!NtQueryDebugFilterState": {
+"0x00000000": 1170,
+"0x00000001": 12
+},
+"ntdll!NtSetDriverEntryOrder": {
+"0xC0000002": 909
+},
+"ntdll!NtLoadKey": {
+"0xC0000061": 3039
+},
+"ntdll!NtRecoverEnlistment": {
+"0xC0000008": 2057,
+"0xC0000024": 17
+},
+"ntdll!NtQueryIntervalProfile": {
+"0xC0000005": 846
+},
+"ntdll!NtResetWriteWatch": {
+"0xC00000F1": 2660,
+"0xC0000008": 33,
+"0xC0000024": 2
+},
+"ntdll!NtAlpcAcceptConnectPort": {
+"0xC0000005": 8519
+},
+"ntdll!NtReplacePartitionUnit": {
+"0xC0000061": 3388
+},
+"ntdll!NtManagePartition": {
+"0xC0000003": 853
+},
+"ntdll!NtThawTransactions": {
+"0xC0000061": 4446
+},
+"ntdll!NtQueryWnfStateData": {
+"0xC000000D": 2685,
+"0xC0000005": 250
+},
+"ntdll!NtImpersonateThread": {
+"0x80000002": 847,
+"0xC0000005": 3130
+},
+"ntdll!NtCreateSymbolicLinkObject": {
+"0xC0000005": 910,
+"0xC000000D": 6
+},
+"ntdll!NtRegisterThreadTerminatePort": {
+"0xC0000008": 26742,
+"0xC0000024": 457
+},
+"ntdll!NtOpenObjectAuditAlarm": {
+"0xC0000061": 2007
+},
+"ntdll!NtCallEnclave": {
+"0xC00000F0": 2397,
+"0xC0000008": 10
+},
+"ntdll!NtCreateEnclave": {
+"0xC0000005": 895
+},
+"ntdll!NtRemoveIoCompletion": {
+"0xC0000008": 2340,
+"0xC0000005": 121,
+"0xC0000024": 19
+},
+"ntdll!NtQueryValueKey": {
+"0xC000000D": 2624
+},
+"ntdll!NtSetBootOptions": {
+"0xC0000002": 1118
+},
+"ntdll!NtReplaceKey": {
+"0xC0000061": 1747
+},
+"ntdll!NtCreateDebugObject": {
+"0xC0000005": 868
+},
+"ntdll!NtEnumerateValueKey": {
+"0xC000000D": 3418,
+"0xC0000008": 12,
+"0xC0000024": 1
+},
+"ntdll!NtSetTimer": {
+"0xC0000005": 896
+},
+"ntdll!NtReleaseKeyedEvent": {
+"0xC0000005": 428,
+"0xC00000EF": 1336
+},
+"ntdll!NtWaitForMultipleObjects": {
+"0xC00000EF": 1994,
+"0xC00000F1": 7
+},
+"ntdll!NtPowerInformation": {
+"0xC000000D": 895,
+"0xC0000061": 10,
+"0xC0000022": 1
+},
+"ntdll!NtSetInformationProcess": {
+"0xC0000003": 7024,
+"0xC0000004": 35,
+"0xC0000061": 3
+},
+"ntdll!NtCreateCrossVmMutant": {
+"0xC0000005": 1820
+},
+"ntdll!NtAlpcQueryInformation": {
+"0x80000002": 4569,
+"0xC0000005": 317
+},
+"ntdll!NtCancelTimer": {
+"0xC0000008": 3168,
+"0xC0000024": 22,
+"0xC0000022": 2
+},
+"ntdll!NtTerminateEnclave": {
+"0xC00000F0": 949,
+"0xC0000018": 191,
+"0xC00000A0": 12
+},
+"ntdll!NtSetSecurityObject": {
+"0xC0000008": 2446,
+"0xC0000005": 88,
+"0xC0000058": 9,
+"0xC0000022": 509
+},
+"ntdll!NtDeleteKey": {
+"0xC0000008": 10558,
+"0xC0000024": 25
+},
+"ntdll!NtQueryOpenSubKeysEx": {
+"0xC0000061": 13842
+},
+"ntdll!NtQueryInformationFile": {
+"0xC0000003": 2272,
+"0xC0000008": 24
+},
+"ntdll!NtAssociateWaitCompletionPacket": {
+"0xC0000008": 3861,
+"0xC0000024": 1
+},
+"ntdll!NtQueryLicenseValue": {
+"0xC000000D": 1038,
+"0xC0000017": 1504,
+"0xC0000005": 41
+},
+"ntdll!NtQueryBootOptions": {
+"0xC0000002": 808
+},
+"ntdll!NtManageHotPatch": {
+"0xC00000BB": 1278,
+"0xC0000005": 16
+},
+"ntdll!NtDisplayString": {
+"0xC0000061": 1129,
+"0xC000000D": 727
+},
+"ntdll!NtRollbackRegistryTransaction": {
+"0xC000000D": 3063,
+"0xC0000008": 90
+},
+"ntdll!NtQueryTimerResolution": {
+"0x00000000": 790,
+"0xC0000005": 53
+},
+"ntdll!NtQuerySystemEnvironmentValue": {
+"0xC0000005": 269,
+"0x80000002": 737
+},
+"ntdll!NtSubmitIoRing": {
+"0xC0460001": 1519,
+"0xC0000008": 7
+},
+"ntdll!NtQuerySecurityAttributesToken": {
+"0xC0000005": 3509,
+"0xC000000D": 7189,
+"0xC000009A": 3461,
+"0xC0000008": 9
+},
+"ntdll!NtUnloadDriver": {
+"0xC0000061": 879
+},
+"ntdll!NtMakeTemporaryObject": {
+"0xC0000008": 3454,
+"0xC0000022": 24
+},
+"ntdll!NtReplyPort": {
+"0xC0000008": 808,
+"0xC0000024": 4
+},
+"ntdll!NtCreateProcessStateChange": {
+"0xC0000005": 881
+},
+"ntdll!NtEnumerateSystemEnvironmentValuesEx": {
+"0xC0000002": 912
+},
+"ntdll!NtQueryDriverEntryOrder": {
+"0xC0000002": 1273
+},
+"ntdll!NtDirectGraphicsCall": {
+"0xC0000002": 802
+},
+"ntdll!NtQueryWnfStateNameInformation": {
+"0xC000000D": 4202,
+"0xC0000005": 63,
+"0xC0000008": 6
+},
+"ntdll!NtCompactKeys": {
+"0xC0000061": 13482
+},
+"ntdll!NtResetEvent": {
+"0xC0000005": 900
+},
+"ntdll!NtAcquireCrossVmMutant": {
+"0xC0000024": 1290
+},
+"ntdll!NtDeleteWnfStateName": {
+"0xC000000D": 1297,
+"0xC0000005": 369,
+"0xC0000034": 3228
+},
+"ntdll!NtQueryVolumeInformationFile": {
+"0xC0000003": 3081
+},
+"ntdll!NtGetMUIRegistryInfo": {
+"0xC0000005": 1098,
+"0xC000000D": 6
+},
+"ntdll!NtAlertThreadByThreadId": {
+"0xC000000B": 1585,
+"0xC0000022": 34
+},
+"ntdll!NtGetNlsSectionPtr": {
+"0xC0000005": 1341
+},
+"ntdll!NtInitializeNlsFiles": {
+"0x00000000": 7093,
+"0xC0000005": 717
+},
+"ntdll!NtCancelIoFileEx": {
+"0xC0000008": 1990,
+"0xC0000005": 40,
+"0xC0000024": 22
+},
+"ntdll!NtOpenCpuPartition": {
+"0xC0000005": 956
+},
+"ntdll!NtIsProcessInJob": {
+"0xC0000008": 2065,
+"0xC0000024": 18
+},
+"ntdll!NtRecoverTransactionManager": {
+"0xC0000008": 3612,
+"0xC0000024": 17,
+"0xC019003B": 132,
+"0xC0000022": 4
+},
+"ntdll!NtCreateEventPair": {
+"0xC0000002": 873
+},
+"ntdll!NtQuerySymbolicLinkObject": {
+"0xC0000008": 9275,
+"0xC0000005": 312,
+"0xC0000024": 11
+},
+"ntdll!NtFlushInstructionCache": {
+"0x00000000": 1233
+},
+"ntdll!NtSetIoCompletion": {
+"0xC0000008": 16456,
+"0xC0000024": 21
+},
+"ntdll!NtModifyDriverEntry": {
+"0xC0000002": 2621
+},
+"ntdll!NtCreateThreadEx": {
+"0xC00000F5": 2058,
+"0xC000000D": 20
+},
+"ntdll!NtFilterBootOption": {
+"0x80430006": 923
+},
+"ntdll!NtPulseEvent": {
+"0xC0000005": 2315,
+"0xC0000008": 6
+},
+"ntdll!NtInitializeEnclave": {
+"0xC0000005": 6014,
+"0xC0000004": 19
+},
+"ntdll!NtDeleteAtom": {
+"0x00000000": 702,
+"0xC0000008": 224,
+"0x40000019": 6
+},
+"ntdll!NtGetNotificationResourceManager": {
+"0xC0000005": 2067,
+"0xC0000008": 10
+},
+"ntdll!NtAssignProcessToJobObject": {
+"0xC0000008": 2048,
+"0xC0000024": 12
+},
+"ntdll!NtQueryVirtualMemory": {
+"0xC0000003": 3463,
+"0xC0000008": 6
+},
+"ntdll!NtAlpcRevokeSecurityContext": {
+"0xC000000D": 1134,
+"0xC0000008": 2583,
+"0xC0000024": 8
+},
+"ntdll!NtCreateMutant": {
+"0xC000000D": 908,
+"0xC0000005": 355,
+"0x00000000": 105
+},
+"ntdll!NtLockProductActivationKeys": {
+"0xC0000005": 934,
+"0x00000000": 5
+},
+"ntdll!NtCreateCpuPartition": {
+"0xC0000005": 1065
+},
+"ntdll!NtCancelTimer2": {
+"0xC0000008": 836,
+"0xC0000024": 8
+},
+"ntdll!NtCallbackReturn": {
+"0xC0000258": 833
+},
+"ntdll!NtFilterTokenEx": {
+"0xC0000002": 1033
+},
+"ntdll!NtSetSystemInformation": {
+"0xC0000003": 879
+},
+"ntdll!NtSetLowEventPair": {
+"0xC0000002": 818
+},
+"ntdll!NtOpenMutant": {
+"0xC000000D": 2169,
+"0xC0000005": 36
+},
+"ntdll!NtDrawText": {
+"0xC0000061": 812
+},
+"ntdll!NtQueryInstallUILanguage": {
+"0x00000000": 861,
+"0xC0000005": 58
+},
+"ntdll!NtCloseObjectAuditAlarm": {
+"0xC0000061": 1121,
+"0x00000000": 6
+},
+"ntdll!NtUnlockVirtualMemory": {
+"0xC000000D": 2082
+},
+"ntdll!NtQueryBootEntryOrder": {
+"0xC0000002": 854
+},
+"ntdll!NtAllocateUserPhysicalPagesEx": {
+"0x80000002": 748,
+"0xC0000005": 107
+},
+"ntdll!NtCreateWnfStateName": {
+"0xC0000005": 870
+},
+"ntdll!NtQueryTimer": {
+"0xC0000003": 853
+},
+"ntdll!NtDeleteDriverEntry": {
+"0xC0000002": 895
+},
+"ntdll!NtQueryInformationCpuPartition": {
+"0xC0000003": 995,
+"0xC0000005": 6
+},
+"ntdll!NtNotifyChangeSession": {
+"0xC00000F4": 856,
+"0xC0000008": 6
+},
+"ntdll!NtSetContextThread": {
+"0xC0000008": 2098,
+"0xC0000024": 20
+},
+"ntdll!NtFlushWriteBuffer": {
+"0x00000000": 935
+},
+"ntdll!NtRecoverResourceManager": {
+"0xC0000008": 2266,
+"0xC0000024": 18
+},
+"ntdll!NtAreMappedFilesTheSame": {
+"0xC0000141": 853
+},
+"ntdll!NtAcquireProcessActivityReference": {
+"0xC0000005": 3722
+},
+"ntdll!NtSetIntervalProfile": {
+"0xC0000061": 1054
+},
+"ntdll!NtDeleteWnfStateData": {
+"0xC0000005": 882
+},
+"ntdll!NtQueueApcThreadEx2": {
+"0xC000000D": 2538
+},
+"ntdll!NtVdmControl": {
+"0xC0000002": 869
+},
+"ntdll!NtCreateCrossVmEvent": {
+"0xC0000005": 1049
+},
+"ntdll!NtCreateKeyedEvent": {
+"0x80000002": 877,
+"0xC0000005": 442
+},
+"ntdll!NtApphelpCacheControl": {
+"0xC000000D": 1578,
+"0x80000002": 2952,
+"0xC0000005": 645
+},
+"ntdll!NtImpersonateClientOfPort": {
+"0x80000002": 715,
+"0xC0000005": 1723,
+"0xC0000008": 6
+},
+"ntdll!NtWorkerFactoryWorkerReady": {
+"0xC0000008": 845,
+"0xC0000024": 6
+},
+"ntdll!NtSetInformationIoRing": {
+"0xC0000003": 897,
+"0xC0000008": 311
+},
+"ntdll!NtAlpcCreateSecurityContext": {
+"0xC000000D": 1411,
+"0x80000002": 5,
+"0xC0000005": 6
+},
+"ntdll!NtShutdownWorkerFactory": {
+"0x80000002": 623,
+"0xC0000008": 220,
+"0xC0000024": 1
+},
+"ntdll!NtIsSystemResumeAutomatic": {
+"0x00000000": 2109
+},
+"ntdll!NtOpenPartition": {
+"0xC0000005": 1063
+},
+"ntdll!NtAlpcSetInformation": {
+"0xC0000004": 947,
+"0xC000000D": 53,
+"0xC0000008": 60
+},
+"ntdll!NtSetLowWaitHighEventPair": {
+"0xC0000002": 1203
+},
+"ntdll!NtSaveMergedKeys": {
+"0xC0000061": 926
+},
+"ntdll!NtUpdateWnfStateData": {
+"0xC000000D": 1186,
+"0xC0000005": 36
+},
+"ntdll!NtSetInformationCpuPartition": {
+"0xC0000005": 813
+},
+"ntdll!NtDebugActiveProcess": {
+"0xC0000008": 839,
+"0xC0000024": 1
+},
+"ntdll!NtReplyWaitReceivePortEx": {
+"0x80000002": 656,
+"0xC0000005": 210
+},
+"ntdll!NtAlpcConnectPortEx": {
+"0xC0000005": 3073
+},
+"ntdll!NtPlugPlayControl": {
+"0xC0000061": 887
+},
+"ntdll!NtSetInformationObject": {
+"0xC0000003": 7585
+},
+"ntdll!NtSetInformationJobObject": {
+"0xC0000003": 2308,
+"0xC0000004": 5
+},
+"ntdll!NtSetHighEventPair": {
+"0xC0000002": 1669
+},
+"ntdll!NtCreateTokenEx": {
+"0xC0000061": 886
+},
+"ntdll!NtSetDefaultHardErrorPort": {
+"0xC0000061": 1921
+},
+"ntdll!NtFlushInstallUILanguage": {
+"0xC0000022": 3693
+},
+"ntdll!NtSetBootEntryOrder": {
+"0xC0000002": 821
+},
+"ntdll!NtCreatePagingFile": {
+"0xC00000F2": 860,
+"0xC0000061": 6
+},
+"ntdll!NtPropagationFailed": {
+"0xC0000008": 2436,
+"0xC0000024": 16
+},
+"ntdll!NtUnloadKeyEx": {
+"0xC0000061": 884
+},
+"ntdll!NtRegisterProtocolAddressInformation": {
+"0xC000000D": 12,
+"0xC0000005": 2221,
+"0xC000009A": 101
+},
+"ntdll!NtAlpcDeletePortSection": {
+"0xC000000D": 3243,
+"0xC0000008": 6
+},
+"ntdll!NtQuerySystemInformationEx": {
+"0xC0000003": 1054,
+"0xC000000D": 30
+},
+"ntdll!NtAlpcDeleteResourceReserve": {
+"0xC000000D": 1007,
+"0xC0000008": 6
+},
+"ntdll!NtAlertThread": {
+"0xC0000008": 1036,
+"0xC0000024": 7
+},
+"ntdll!NtInitializeRegistry": {
+"0xC000000D": 1345,
+"0xC0000022": 36
+},
+"ntdll!NtChangeProcessState": {
+"0xC0000003": 806
+},
+"ntdll!NtLockRegistryKey": {
+"0xC0000061": 1015
+},
+"ntdll!NtLockVirtualMemory": {
+"0xC000000D": 2724,
+"0xC0000008": 4
+},
+"ntdll!NtQueueApcThreadEx": {
+"0xC0000008": 871,
+"0xC0000024": 1
+},
+"ntdll!NtConnectPort": {
+"0xC0000005": 844
+},
+"ntdll!NtQueryInformationPort": {
+"0xC0000005": 257,
+"0x80000002": 1092
+},
+"ntdll!NtAlertResumeThread": {
+"0xC0000005": 1042
+},
+"ntdll!NtSetCachedSigningLevel2": {
+"0xC00000F0": 292,
+"0xC0000022": 453,
+"0xC00000F2": 119
+},
+"ntdll!NtGetNextThread": {
+"0xC000000D": 874,
+"0xC0000005": 8
+},
+"ntdll!NtWaitForSingleObject": {
+"0xC0000008": 3862,
+"0xC0000022": 24
+},
+"ntdll!NtQueueApcThread": {
+"0xC0000008": 2777,
+"0xC0000024": 4
+},
+"ntdll!NtQueryFullAttributesFile": {
+"0xC000000D": 2561,
+"0xC0000005": 1107
+},
+"ntdll!NtSetLdtEntries": {
+"0xC0000002": 885
+},
+"ntdll!NtAlpcQueryInformationMessage": {
+"0x80000002": 5846,
+"0xC0000005": 269
+},
+"ntdll!NtUnlockFile": {
+"0xC0000008": 2104,
+"0xC0000024": 11
+},
+"ntdll!NtAlpcCancelMessage": {
+"0xC000000D": 1456
+},
+"ntdll!NtSaveKey": {
+"0xC0000061": 2616
+},
+"ntdll!NtReadVirtualMemoryEx": {
+"0xC000000D": 3466,
+"0xC0000005": 8
+},
+"ntdll!NtAllocateUuids": {
+"0xC0000005": 334,
+"0x80000002": 608
+},
+"ntdll!NtSetValueKey": {
+"0xC0000008": 2019,
+"0xC0000024": 14
+},
+"ntdll!NtEnumerateBootEntries": {
+"0xC0000002": 1567
+},
+"ntdll!NtTranslateFilePath": {
+"0xC0000002": 815
+},
+"ntdll!NtListenPort": {
+"0x80000002": 725,
+"0xC0000005": 219
+},
+"ntdll!NtAlpcDeleteSecurityContext": {
+"0xC000000D": 903,
+"0xC0000008": 2
+},
+"ntdll!NtGetCurrentProcessorNumber": {
+"0x00000000": 931
+},
+"ntdll!NtCreatePort": {
+"0xC0000005": 1299
+},
+"ntdll!NtCompleteConnectPort": {
+"0x00000000": 5083
+},
+"ntdll!NtThawRegistry": {
+"0xC0000061": 822
+},
+"ntdll!NtAlpcCreateResourceReserve": {
+"0xC000000D": 1499,
+"0xC0000005": 12
+},
+"ntdll!NtGetNextProcess": {
+"0xC0000005": 919
+},
+"ntdll!NtEnableLastKnownGood": {
+"0xC0000061": 856
+},
+"ntdll!NtAlpcDisconnectPort": {
+"0xC000000D": 826,
+"0xC0000008": 5
+},
+"ntdll!NtAddBootEntry": {
+"0xC0000002": 2442
+},
+"ntdll!NtCommitTransaction": {
+"0xC0000008": 4255,
+"0xC0000024": 18
+},
+"ntdll!NtDebugContinue": {
+"0xC000000D": 885,
+"0xC0000005": 14
+},
+"ntdll!NtSetUuidSeed": {
+"0xC0000022": 913
+},
+"ntdll!NtQuerySecurityPolicy": {
+"0xC0000005": 222,
+"0x80000002": 671
+},
+"ntdll!NtMapUserPhysicalPagesScatter": {
+"0xC00000EF": 973,
+"0xC0000005": 49,
+"0xC00000F0": 4,
+"0x00000000": 1
+},
+"ntdll!NtMapUserPhysicalPages": {
+"0xC00000EF": 911,
+"0xC00000F0": 77
+},
+"ntdll!NtGetCurrentProcessorNumberEx": {
+"0x00000000": 769,
+"0xC0000005": 46
+},
+"ntdll!NtOpenPrivateNamespace": {
+"0x80000002": 742,
+"0xC0000005": 1965,
+"0xC000000D": 6
+},
+"ntdll!NtCreateLowBoxToken": {
+"0xC0000008": 2116,
+"0xC0000005": 20,
+"0xC000000D": 42,
+"0xC0000030": 30,
+"0xC0000024": 13
+},
+"ntdll!NtTraceEvent": {
+"0xC000000D": 7925,
+"0xC0000008": 7118,
+"0xC0000005": 714,
+"0xC0000022": 836,
+"0x80000002": 1198
+},
+"ntdll!NtQueryIoRingCapabilities": {
+"0xC0000005": 945,
+"0x00000000": 8,
+"0xC0000023": 5
+},
+"ntdll!NtWaitForMultipleObjects32": {
+"0xC00000EF": 829,
+"0xC00000F1": 18
+},
+"ntdll!NtCompareSigningLevels": {
+"0xC0000428": 682,
+"0x00000000": 262
+},
+"ntdll!NtSetWnfProcessNotificationEvent": {
+"0xC0000008": 936,
+"0xC0000024": 8
+},
+"ntdll!NtWaitForDebugEvent": {
+"0xC0000008": 1482,
+"0xC0000005": 15,
+"0xC0000024": 2
+},
+"ntdll!NtAlpcSendWaitReceivePort": {
+"0xC0000008": 827
+},
+"ntdll!NtAlpcConnectPort": {
+"0xC0000005": 17458
+},
+"ntdll!NtOpenSession": {
+"0xC0000005": 936
+},
+"ntdll!NtRevertContainerImpersonation": {
+"0xC0000001": 798
+},
+"ntdll!NtSetThreadExecutionState": {
+"0xC000000D": 2734,
+"0xC0000005": 1300,
+"0x00000000": 2118
+},
+"ntdll!NtAlpcImpersonateClientContainerOfPort": {
+"0xC000000D": 5565,
+"0x80000002": 9,
+"0xC0000005": 7
+},
+"ntdll!NtTestAlert": {
+"0x00000000": 2981
+},
+"ntdll!NtFreezeTransactions": {
+"0xC0000061": 907,
+"0xC000000D": 3
+},
+"ntdll!NtSetDefaultUILanguage": {
+"0x00000000": 1320,
+"0x8000001A": 121
+},
+"ntdll!NtFreezeRegistry": {
+"0xC000000D": 779,
+"0xC0000061": 31
+},
+"ntdll!NtCreateWorkerFactory": {
+"0xC0000005": 1002
+},
+"ntdll!NtCreateToken": {
+"0xC0000061": 2100
+},
+"ntdll!NtQuerySemaphore": {
+"0x80000002": 611,
+"0xC0000005": 264
+},
+"ntdll!NtQueryIoCompletion": {
+"0xC0000003": 784
+},
+"ntdll!NtAccessCheckByTypeResultListAndAuditAlarm": {
+"0xC000000D": 811
+},
+"ntdll!NtCreatePartition": {
+"0xC0000005": 2963
+},
+"ntdll!NtCompressKey": {
+"0xC0000061": 4400
+},
+"ntdll!NtWaitForAlertByThreadId": {
+"0x00000102": 802
+},
+"ntdll!NtAlpcCreatePortSection": {
+"0xC000000D": 971
+},
+"ntdll!NtQueryInformationAtom": {
+"0xC0000005": 898,
+"0xC0000003": 1336
+},
+"ntdll!NtAlpcOpenSenderThread": {
+"0xC0000008": 18256,
+"0xC0000024": 15
+},
+"ntdll!NtSystemDebugControl": {
+"0xC0000354": 3938
+}
+}
+}

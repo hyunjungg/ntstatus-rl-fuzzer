@@ -1,0 +1,7 @@
+samples 354304 (train 318874, val 35430); ops [('MUTATE', 201520), ('MUTATE_HANDLE', 89058), ('INSERT_PRODUCER', 46929), ('ADD_CALL', 10088), ('INSERT', 6709)]
+epoch 1: train_ce 0.408 val_ce 3.094 agree 0.905 per-op {'MUTATE': 0.9, 'MUTATE_HANDLE': 1.0, 'INSERT_PRODUCER': 1.0, 'ADD_CALL': 0.3, 'INSERT': 0.0}
+epoch 2: train_ce 0.313 val_ce 2.180 agree 0.906 per-op {'MUTATE': 0.9, 'MUTATE_HANDLE': 1.0, 'INSERT_PRODUCER': 1.0, 'ADD_CALL': 0.33, 'INSERT': 0.0}
+epoch 3: train_ce 0.310 val_ce 2.068 agree 0.906 per-op {'MUTATE': 0.9, 'MUTATE_HANDLE': 1.0, 'INSERT_PRODUCER': 1.0, 'ADD_CALL': 0.31, 'INSERT': 0.0}
+epoch 4: train_ce 0.310 val_ce 2.186 agree 0.906 per-op {'MUTATE': 0.9, 'MUTATE_HANDLE': 1.0, 'INSERT_PRODUCER': 1.0, 'ADD_CALL': 0.32, 'INSERT': 0.0}
+epoch 5: train_ce 0.309 val_ce 2.286 agree 0.907 per-op {'MUTATE': 0.9, 'MUTATE_HANDLE': 1.0, 'INSERT_PRODUCER': 1.0, 'ADD_CALL': 0.34, 'INSERT': 0.0}
+saved /home/hyunjung/work/Winkernel_RL/results/bc/bc_r0.pt

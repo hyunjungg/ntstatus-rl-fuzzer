@@ -1,0 +1,180 @@
+[
+ {
+  "run": "/home/hyunjung/work/Winkernel_RL/runs/smoke/random",
+  "info": {
+   "date": "2026-11-23T00:39:49+09:00",
+   "host": "6.8.0-nyx+ taint=0",
+   "fuzzer": "07cb0bf 0 dirty",
+   "examples": "076c5e7",
+   "type_json": "/home/hyunjung/work/Winkernel_RL/kAFL/kafl/examples/windows_x86_64/type/22h2.22621.382_Types_26_Apr.json 216aa663b266",
+   "cpu": "0 seed: 1 hours: 0.5",
+   "cmd": "kafl fuzz -w /home/hyunjung/work/Winkernel_RL/runs/smoke/random/work --purge --type-info-path /home/hyunjung/work/Winkernel_RL/kAFL/kafl/examples/windows_x86_64/type/22h2.22621.382_Types_26_Apr.json --t-soft 1.0 --t-hard 2.0 --bitmap-size 262144 -p 1 --cpu-offset 0 --abort-time 0.5 --rand-seed 1 --status-log --mutation-strategy random --rl-config /home/hyunjung/work/Winkernel_RL/configs/rl/smoke_random.json --status-vocab /home/hyunjung/work/Winkernel_RL/results/pilot/status_vocab_train.json --syscall-pool /home/hyunjung/work/Winkernel_RL/results/pools/train_pool.json",
+   "exit": "0 at 2026-11-23T01:09:52+09:00",
+   "smoke random done 2026-11-23T01": "09:52+09:00"
+  },
+  "secs": 1794,
+  "execs": 64074,
+  "edges": 15384,
+  "paths": 1392,
+  "crash": 0,
+  "kasan": 28,
+  "timeout": 5,
+  "exec_per_sec": 35.71571906354515,
+  "status": {
+   "logged_execs": 62103,
+   "calls": 236525,
+   "win32k": 0,
+   "no_return": 4,
+   "nt_returned": 236521,
+   "success_frac": 0.08099915018116785,
+   "val_frac": 0.8146591634569447,
+   "valid_call_ratio": 0.18534083654305533,
+   "mean_prog_len": 3.822939310500298
+  },
+  "episodes": {
+   "n": 7752,
+   "steps": 62016,
+   "op_frac": {
+    "MUTATE": 0.4915666924664603,
+    "ADD_CALL": 0.13233681630546956,
+    "REMOVE": 0.11961429308565531,
+    "INSERT": 0.0945562435500516,
+    "MUTATE_HANDLE": 0.08792892156862746,
+    "INSERT_PRODUCER": 0.07399703302373581
+   },
+   "noop_frac": 0.0,
+   "terminated_frac": 0.0,
+   "mean_step_reward": 35.25952052087382,
+   "cov_local_sum": 21848608,
+   "cov_global_sum": 18488,
+   "cands_mean": 27.85921375128999,
+   "cands_capped_frac": 0.0030798503611971103,
+   "len_end_first20pct": 4.483225806451613,
+   "len_end_last20pct": 4.408387096774193,
+   "secs_per_episode": 0.22297525861068898
+  }
+ },
+ {
+  "run": "/home/hyunjung/work/Winkernel_RL/runs/smoke/rule",
+  "info": {
+   "date": "2026-11-23T00:40:49+09:00",
+   "host": "6.8.0-nyx+ taint=0",
+   "fuzzer": "07cb0bf 0 dirty",
+   "examples": "076c5e7",
+   "type_json": "/home/hyunjung/work/Winkernel_RL/kAFL/kafl/examples/windows_x86_64/type/22h2.22621.382_Types_26_Apr.json 216aa663b266",
+   "cpu": "2 seed: 1 hours: 0.5",
+   "cmd": "kafl fuzz -w /home/hyunjung/work/Winkernel_RL/runs/smoke/rule/work --purge --type-info-path /home/hyunjung/work/Winkernel_RL/kAFL/kafl/examples/windows_x86_64/type/22h2.22621.382_Types_26_Apr.json --t-soft 1.0 --t-hard 2.0 --bitmap-size 262144 -p 1 --cpu-offset 2 --abort-time 0.5 --rand-seed 1 --status-log --mutation-strategy rule --rl-config /home/hyunjung/work/Winkernel_RL/configs/rl/smoke_rule.json --status-vocab /home/hyunjung/work/Winkernel_RL/results/pilot/status_vocab_train.json --syscall-pool /home/hyunjung/work/Winkernel_RL/results/pools/train_pool.json",
+   "exit": "0 at 2026-11-23T01:10:52+09:00",
+   "smoke rule done 2026-11-23T01": "10:52+09:00"
+  },
+  "secs": 1800,
+  "execs": 258618,
+  "edges": 20207,
+  "paths": 1379,
+  "crash": 0,
+  "kasan": 31,
+  "timeout": 4,
+  "exec_per_sec": 143.67666666666668,
+  "status": {
+   "logged_execs": 256757,
+   "calls": 760377,
+   "win32k": 0,
+   "no_return": 6,
+   "nt_returned": 760371,
+   "success_frac": 0.20605730623603477,
+   "val_frac": 0.6305408807016575,
+   "valid_call_ratio": 0.3694591192983425,
+   "mean_prog_len": 2.965360243342927
+  },
+  "episodes": {
+   "n": 32083,
+   "steps": 256664,
+   "op_frac": {
+    "MUTATE": 0.9109029704204719,
+    "MUTATE_HANDLE": 0.03473412710781411,
+    "INSERT_PRODUCER": 0.028410684786335443,
+    "ADD_CALL": 0.018202786522457375,
+    "INSERT": 0.007749431162921173
+   },
+   "noop_frac": 0.0,
+   "terminated_frac": 0.0,
+   "mean_step_reward": 32.33103404259022,
+   "cov_local_sum": 82942669,
+   "cov_global_sum": 43842,
+   "cands_mean": 22.528562634416982,
+   "cands_capped_frac": 0.008922170619954492,
+   "len_end_first20pct": 3.468204488778055,
+   "len_end_last20pct": 3.97677680798005,
+   "secs_per_episode": 0.053886631222298566
+  }
+ },
+ {
+  "run": "/home/hyunjung/work/Winkernel_RL/runs/smoke/ppo",
+  "info": {
+   "date": "2026-11-23T00:41:49+09:00",
+   "host": "6.8.0-nyx+ taint=0",
+   "fuzzer": "07cb0bf 0 dirty",
+   "examples": "076c5e7",
+   "type_json": "/home/hyunjung/work/Winkernel_RL/kAFL/kafl/examples/windows_x86_64/type/22h2.22621.382_Types_26_Apr.json 216aa663b266",
+   "cpu": "4 seed: 1 hours: 0.5",
+   "cmd": "kafl fuzz -w /home/hyunjung/work/Winkernel_RL/runs/smoke/ppo/work --purge --type-info-path /home/hyunjung/work/Winkernel_RL/kAFL/kafl/examples/windows_x86_64/type/22h2.22621.382_Types_26_Apr.json --t-soft 1.0 --t-hard 2.0 --bitmap-size 262144 -p 1 --cpu-offset 4 --abort-time 0.5 --rand-seed 1 --status-log --mutation-strategy ppo --rl-config /home/hyunjung/work/Winkernel_RL/configs/rl/smoke_ppo.json --status-vocab /home/hyunjung/work/Winkernel_RL/results/pilot/status_vocab_train.json --syscall-pool /home/hyunjung/work/Winkernel_RL/results/pools/train_pool.json",
+   "exit": "0 at 2026-11-23T01:11:52+09:00",
+   "smoke ppo done 2026-11-23T01": "12:02+09:00"
+  },
+  "secs": 1800,
+  "execs": 60741,
+  "edges": 15557,
+  "paths": 1388,
+  "crash": 0,
+  "kasan": 41,
+  "timeout": 8,
+  "exec_per_sec": 33.745,
+  "status": {
+   "logged_execs": 57543,
+   "calls": 215843,
+   "win32k": 0,
+   "no_return": 14,
+   "nt_returned": 215829,
+   "success_frac": 0.09461657145239982,
+   "val_frac": 0.7766889528283966,
+   "valid_call_ratio": 0.22331104717160344,
+   "mean_prog_len": 3.7686078237144396
+  },
+  "episodes": {
+   "n": 7182,
+   "steps": 57456,
+   "op_frac": {
+    "MUTATE": 0.4793059036480089,
+    "REMOVE": 0.1290378724589251,
+    "ADD_CALL": 0.12402534113060429,
+    "MUTATE_HANDLE": 0.09516847674742411,
+    "INSERT": 0.08794555834029519,
+    "INSERT_PRODUCER": 0.0845168476747424
+   },
+   "noop_frac": 0.0,
+   "terminated_frac": 0.0,
+   "mean_step_reward": 39.04866996486816,
+   "cov_local_sum": 22416916,
+   "cov_global_sum": 19411,
+   "cands_mean": 25.221543441938177,
+   "cands_capped_frac": 0.0018448900027847395,
+   "len_end_first20pct": 4.454038997214485,
+   "len_end_last20pct": 4.330779944289693,
+   "secs_per_episode": 0.2423118455135799
+  },
+  "learner": {
+   "updates": 1,
+   "last": {
+    "version": "1",
+    "total_steps": "512",
+    "entropy": "3.2822311967611313",
+    "approx_kl": "0.0005351901743329314",
+    "clipfrac": "0.0",
+    "vloss": "13950.600952148438",
+    "explained_var": "0.00017847202643395121",
+    "mean_ep_reward": "417.623267671131",
+    "staleness_mean": "0.0"
+   }
+  }
+ }
+]
